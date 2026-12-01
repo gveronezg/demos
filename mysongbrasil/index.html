@@ -785,7 +785,7 @@
         <a href="#exemplos" class="hide-mobile">Ouvir Exemplos</a>
         <a href="#como-funciona" class="hide-mobile">Como Funciona</a>
         <a href="#faq" class="hide-mobile">Dúvidas</a>
-        <a href="#criar" class="nav-cta" id="nav-buy-btn">Criar Música</a>
+        <a href="#criar" class="nav-cta" id="nav-buy-btn" data-track="whatsapp">Criar Música</a>
       </nav>
     </div>
   </header>
@@ -806,7 +806,7 @@
             complicação, sem precisar saber nada de música.
           </p>
           <div class="hero-actions">
-            <a href="#criar" class="btn-primary" id="hero-buy-btn">
+            <a href="#criar" class="btn-primary" id="hero-buy-btn" data-track="whatsapp">
               Criar Minha Música Agora
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -837,12 +837,12 @@
       </div>
       <div class="audio-grid">
         <div class="audio-card">
-          <span class="audio-card-tag">Exemplo de Música Sertaneja Raiz</span>
+          <span class="audio-card-tag">Exemplo de Música Sertaneja</span>
           <h3>Cliente Encomenda para o Avô</h3>
           <audio src="https://mysong-teal-sun.reflex.run/exemplo1.mp3" controls></audio>
         </div>
         <div class="audio-card">
-          <span class="audio-card-tag">Exemplo de Música Hip Hop</span>
+          <span class="audio-card-tag">Exemplo de Música Rap / Hip Hop</span>
           <h3>Cliente Encomenda para o Primo</h3>
           <audio src="https://mysong-teal-sun.reflex.run/exemplo2.mp3" controls></audio>
         </div>
@@ -933,7 +933,7 @@
           <div class="step-field is-visible" data-step="0">
             <label class="field-label" for="nome_destinatario">
               <span>1. Qual o nome da pessoa homenageada?</span>
-              <span class="field-step-num">Etapa 1 de 12</span>
+              <span class="field-step-num">Etapa 1 de 10</span>
             </label>
             <input id="nome_destinatario" name="nome_destinatario" type="text" maxlength="50" class="form-control"
               placeholder="Ex: Maria Clara" required />
@@ -943,7 +943,7 @@
           <div class="step-field is-hidden" data-step="1">
             <label class="field-label" for="destinatario">
               <span>2. Quem é essa pessoa para você?</span>
-              <span class="field-step-num">Etapa 2 de 12</span>
+              <span class="field-step-num">Etapa 2 de 10</span>
             </label>
             <select id="destinatario" name="destinatario" class="form-control" required>
               <option value="">Selecione...</option>
@@ -963,7 +963,7 @@
           <div class="step-field is-hidden" data-step="2">
             <label class="field-label" for="momentos_especiais">
               <span>3. Quais momentos especiais vocês viveram juntos?</span>
-              <span class="field-step-num">Etapa 3 de 12</span>
+              <span class="field-step-num">Etapa 3 de 10</span>
             </label>
             <span class="field-hint">Datas, viagens, apelidos carinhosos ou histórias marcantes.</span>
             <textarea id="momentos_especiais" name="momentos_especiais" minlength="2" maxlength="700"
@@ -975,7 +975,7 @@
           <div class="step-field is-hidden" data-step="3">
             <label class="field-label" for="qualidades_destinatario">
               <span>4. O que você mais admira nessa pessoa?</span>
-              <span class="field-step-num">Etapa 4 de 12</span>
+              <span class="field-step-num">Etapa 4 de 10</span>
             </label>
             <textarea id="qualidades_destinatario" name="qualidades_destinatario" minlength="2" maxlength="500"
               class="form-control" placeholder="Ex: Seu sorriso, a forma como cuida da família, sua força..."
@@ -986,7 +986,7 @@
           <div class="step-field is-hidden" data-step="4">
             <label class="field-label" for="mensagem_principal">
               <span>5. Qual mensagem principal a música deve transmitir?</span>
-              <span class="field-step-num">Etapa 5 de 12</span>
+              <span class="field-step-num">Etapa 5 de 10</span>
             </label>
             <textarea id="mensagem_principal" name="mensagem_principal" minlength="2" maxlength="500"
               class="form-control" placeholder="Ex: Que eu te amo muito e quero passar a vida ao seu lado."
@@ -997,7 +997,7 @@
           <div class="step-field is-hidden" data-step="5">
             <label class="field-label" for="estilo_musical">
               <span>6. Qual estilo musical você prefere?</span>
-              <span class="field-step-num">Etapa 6 de 12</span>
+              <span class="field-step-num">Etapa 6 de 10</span>
             </label>
             <select id="estilo_musical" name="estilo_musical" class="form-control" required>
               <option value="">Escolha o estilo...</option>
@@ -1023,7 +1023,7 @@
           <div class="step-field is-hidden" data-step="6">
             <label class="field-label" for="voz_cantor">
               <span>7. Qual voz você prefere na música?</span>
-              <span class="field-step-num">Etapa 7 de 12</span>
+              <span class="field-step-num">Etapa 7 de 10</span>
             </label>
             <select id="voz_cantor" name="voz_cantor" class="form-control" required>
               <option value="">Selecione a voz...</option>
@@ -1037,7 +1037,7 @@
           <div class="step-field is-hidden" data-step="7" data-optional="true">
             <label class="field-label" for="detalhes_musicais">
               <span>8. Algum detalhe extra? (Opcional)</span>
-              <span class="field-step-num">Etapa 8 de 12</span>
+              <span class="field-step-num">Etapa 8 de 10</span>
             </label>
             <textarea id="detalhes_musicais" name="detalhes_musicais" maxlength="500" class="form-control"
               placeholder="Ex: Quero que a música seja bem animada ou mais calma e romântica (pode deixar em branco se preferir)."></textarea>
@@ -1047,65 +1047,17 @@
           <div class="step-field is-hidden" data-step="8">
             <label class="field-label" for="nome">
               <span>9. Qual o seu nome?</span>
-              <span class="field-step-num">Etapa 9 de 12</span>
+              <span class="field-step-num">Etapa 9 de 10</span>
             </label>
             <input id="nome" name="nome" type="text" maxlength="100" class="form-control"
               placeholder="Seu nome completo" required />
           </div>
 
-          <!-- 10. Estado -->
+          <!-- 10. E-mail ou WhatsApp -->
           <div class="step-field is-hidden" data-step="9">
-            <label class="field-label" for="estadoUF">
-              <span>10. Seu Estado (UF)</span>
-              <span class="field-step-num">Etapa 10 de 12</span>
-            </label>
-            <select id="estadoUF" name="estadoUF" class="form-control" required>
-              <option value="">Selecione seu estado...</option>
-              <option value="AC">AC</option>
-              <option value="AL">AL</option>
-              <option value="AP">AP</option>
-              <option value="AM">AM</option>
-              <option value="BA">BA</option>
-              <option value="CE">CE</option>
-              <option value="DF">DF</option>
-              <option value="ES">ES</option>
-              <option value="GO">GO</option>
-              <option value="MA">MA</option>
-              <option value="MT">MT</option>
-              <option value="MS">MS</option>
-              <option value="MG">MG</option>
-              <option value="PA">PA</option>
-              <option value="PB">PB</option>
-              <option value="PR">PR</option>
-              <option value="PE">PE</option>
-              <option value="PI">PI</option>
-              <option value="RJ">RJ</option>
-              <option value="RN">RN</option>
-              <option value="RS">RS</option>
-              <option value="RO">RO</option>
-              <option value="RR">RR</option>
-              <option value="SC">SC</option>
-              <option value="SP">SP</option>
-              <option value="SE">SE</option>
-              <option value="TO">TO</option>
-            </select>
-          </div>
-
-          <!-- 11. Cidade -->
-          <div class="step-field is-hidden" data-step="10">
-            <label class="field-label" for="cidade">
-              <span>11. Sua Cidade</span>
-              <span class="field-step-num">Etapa 11 de 12</span>
-            </label>
-            <input id="cidade" name="cidade" type="text" maxlength="50" class="form-control" placeholder="Ex: São Paulo"
-              required />
-          </div>
-
-          <!-- 12. E-mail ou WhatsApp -->
-          <div class="step-field is-hidden" data-step="11">
             <label class="field-label" for="email">
-              <span>12. E-mail ou WhatsApp para entrega</span>
-              <span class="field-step-num">Etapa 12 de 12</span>
+              <span>10. E-mail ou WhatsApp para entrega</span>
+              <span class="field-step-num">Etapa 10 de 10</span>
             </label>
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <input id="email" name="email" type="email" class="form-control" placeholder="Seu melhor e-mail"
@@ -1117,7 +1069,7 @@
 
           <!-- Botão de envio liberado aos 100% -->
           <div class="submit-wrap" id="submit-wrap">
-            <button type="submit" class="btn-primary btn-submit">
+            <button type="submit" class="btn-primary btn-submit" data-track="whatsapp">
               Finalizar Pedido — R$ 39,90
             </button>
           </div>
@@ -1205,7 +1157,7 @@
     <div class="container">
       <p style="color: var(--text-muted); font-size: 0.92rem;">Ficou com alguma dúvida? Fale com a gente:</p>
       <div class="footer-contacts">
-        <a class="footer-link" href="https://wa.me/5511981675856" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="footer-link" href="https://wa.me/5511981675856" target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a>
         <a class="footer-link" href="https://www.instagram.com/invites/contact/?igsh=fpt69avheabs&utm_content=111zs6zp"
           target="_blank" rel="noopener">@mysong.criemusica</a>
         <a class="footer-link" href="mailto:mysong.msaas@gmail.com">mysong.msaas@gmail.com</a>
@@ -1417,6 +1369,25 @@
     });
 
     updateProgressiveForm();
+
+    // Rastreamento server-side (visit + cliques em botões)
+    (function () {
+      function sendTrack(payload) {
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        navigator.sendBeacon('/api/track', blob);
+      }
+
+      sendTrack({ event: 'visit' });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-track]');
+        if (!target) return;
+        const event = target.getAttribute('data-track');
+        if (!event) return;
+        const button = (target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+        sendTrack({ event, button });
+      });
+    })();
   </script>
 </body>
 
