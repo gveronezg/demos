@@ -1,1 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MySong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --indigo-9: #3e63dd;
+      --indigo-8: #5472e4;
+      --indigo-10: #3358d4;
+      --bg-top: hsl(268, 70%, 70%);
+      --bg-bottom: hsl(268, 70%, 20%);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-bg-hover: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.75);
+      --text-subtle: rgba(255, 255, 255, 0.55);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar fixa */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 60px;
+      background: var(--bg-bottom);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .navbar-inner a {
+      font-weight: 600;
+      color: #ffffff;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-inner a:hover {
+      color: var(--indigo-9);
+    }
+
+    .nav-spacer {
+      height: 60px;
+      width: 100%;
+    }
+
+    /* Layout das seções */
+    .section-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .section {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-section {
+      padding-top: 40px;
+    }
+
+    @media (min-width: 30em) {
+      .section {
+        padding: 40px;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .section {
+        padding: 60px;
+      }
+    }
+
+    .hero-title {
+      color: #ffffff;
+      width: 100%;
+      text-align: center;
+      line-height: 1.2;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      color: #ffffff;
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      font-size: 1.125rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 30em) {
+      .hero-img {
+        height: 400px;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .hero-img {
+        height: 500px;
+      }
+    }
+
+    .divider {
+      border: 0;
+      height: 1px;
+      background: var(--glass-border);
+      width: 100%;
+      scroll-margin-top: 60px;
+      margin: 24px 0;
+    }
+
+    .section-title {
+      color: #ffffff;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .section-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      margin-bottom: 28px;
+      max-width: 700px;
+    }
+
+    /* Grid de benefícios */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    @media (min-width: 48em) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      padding: 20px 14px;
+      background: var(--glass-bg);
+      border: 2px solid rgba(255, 255, 255, 0.05);
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-5px);
+    }
+
+    .icon-badge {
+      padding: 10px;
+      background: var(--indigo-9);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Áudio */
+    .audio-stack {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .audio-stack audio {
+      width: 100%;
+      display: block;
+      border-radius: 9999px;
+    }
+
+    /* Termos e Privacidade */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    @media (min-width: 48em) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .legal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .scroll-box {
+      padding: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      width: 100%;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: pre-wrap;
+    }
+
+    .scroll-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroll-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+    }
+
+    .scroll-box::-webkit-scrollbar-thumb:hover {
+      background: var(--indigo-9);
+    }
+
+    /* FAQ Accordion */
+    .faq-box {
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 20px;
+    }
+
+    @media (min-width: 30em) {
+      .faq-box {
+        padding: 30px;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .faq-box {
+        padding: 40px;
+      }
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.87, 0, 0.13, 1);
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 0 8px 16px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* Formulário */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      width: 100%;
+    }
+
+    @media (min-width: 48em) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-col h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .field-label svg {
+      color: var(--indigo-9);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .form-control:focus {
+      border-color: var(--indigo-9);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select.form-control option {
+      background: #1f1635;
+      color: #ffffff;
+    }
+
+    textarea.form-control {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--indigo-9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--indigo-10);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-feedback {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(62, 99, 221, 0.22);
+      border: 1px solid var(--indigo-8);
+      color: #ffffff;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* Garantia & Rodapé */
+    .guarantee {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 10px 20px 20px;
+    }
+
+    .guarantee-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .guarantee-title svg {
+      color: var(--indigo-9);
+    }
+
+    .guarantee p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-label {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.875rem;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--indigo-9);
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-link:hover {
+      opacity: 0.85;
+    }
+
+    .copyright {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <nav class="navbar-inner">
+      <a href="#">Início</a>
+      <a href="#valores">Conheça o My Song</a>
+      <a href="#criar">Criar Música</a>
+    </nav>
+  </header>
+  <div class="nav-spacer"></div>
+
+  <!-- Hero -->
+  <section class="section-wrap">
+    <div class="section hero-section">
+      <h1 class="hero-title">Crie Músicas Inéditas para quem você ama</h1>
+      <p class="hero-subtitle">Transforme memórias e sentimentos em canções profissionais. Tudo feito com amor e carinho
+        para quem você ama.</p>
+      <img src="https://mysong-teal-sun.reflex.run/colorido.jpeg" alt="MySong" class="hero-img" />
+    </div>
+  </section>
+
+  <hr id="valores" class="divider" />
+
+  <!-- Valores -->
+  <section class="section-wrap">
+    <div class="section">
+      <h2 class="section-title">Seus sentimentos através da Música</h2>
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="icon-badge">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+              <path d="M20 2v4" />
+              <path d="M22 4h-4" />
+              <circle cx="4" cy="20" r="2" />
+            </svg>
+          </div>
+          <h3>Personalização Total</h3>
+          <p>A música como um todo, desde a letra até a melodia, é criada exclusivamente para quem você ama.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-badge">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </div>
+          <h3>Estilos Profissionais</h3>
+          <p>Do Axé ao Samba, contamos com 20 estilos musicais para você escolher e personalizar.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-badge">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+            </svg>
+          </div>
+          <h3>Entrega Rápida</h3>
+          <p>Receba sua obra de arte sonora pronta para presentear em tempo recorde.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-badge">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="5" rx="2" />
+              <line x1="2" x2="22" y1="10" y2="10" />
+            </svg>
+          </div>
+          <h3>Preço Acessível</h3>
+          <p>Pague apenas R$ 39,90 com 100% de garantia de satisfação ou seu dinheiro de volta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exemplos de Áudio -->
+  <section class="section-wrap">
+    <div class="section">
+      <h2 class="section-title">Ouça o que podemos produzir por você!</h2>
+      <div class="audio-stack">
+        <audio src="https://mysong-teal-sun.reflex.run/exemplo1.mp3" controls></audio>
+        <audio src="https://mysong-teal-sun.reflex.run/exemplo2.mp3" controls></audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- Termos de Serviço e Política de Privacidade -->
+  <section class="section-wrap">
+    <div class="section">
+      <div class="grid-2">
+        <div>
+          <h3 class="legal-title">Termos de Serviço</h3>
+          <div class="scroll-box">Termos de Serviço
+            Última atualização: 4/2/26
+
+            1. Aceitação dos Termos
+            Ao acessar e usar o MySong, você concorda em estar vinculado a estes Termos de Serviço e a todas as leis e
+            regulamentos aplicáveis.
+
+            2. Serviços Oferecidos
+            O MySong oferece serviços de criação de músicas personalizadas. Nos comprometemos a entregar produtos de
+            alta qualidade dentro dos prazos estabelecidos ( 48 horas úteis).
+
+            3. Direitos Autorais e Propriedade
+            Ao adquirir uma música personalizada, você recebe os direitos de uso pessoal e comercial da música criada. O
+            MySong retém os direitos autorais sobre a composição musical, mas concede a você uma licença perpétua e
+            irrevogável para usar a música conforme desejar.
+
+            4. Pagamentos e Reembolsos
+            Todos os pagamentos são processados de forma segura através do Mercado Pago. Em caso de insatisfação,
+            oferecemos uma revisão gratuita. Reembolsos são avaliados caso a caso.
+
+            5. Uso Aceitável
+            Você concorda em usar nossos serviços apenas para fins legais e de acordo com estes Termos. Não é permitido
+            usar o serviço para criar conteúdo ilegal, difamatório ou que viole direitos de terceiros.
+
+            6. Limitação de Responsabilidade
+            O MySong não se responsabiliza por danos indiretos, incidentais ou consequenciais decorrentes do uso ou
+            incapacidade de usar nossos serviços.
+
+            7. Modificações dos Termos
+            Reservamo-nos o direito de modificar estes termos a qualquer momento. As alterações entrarão em vigor
+            imediatamente após a publicação no site.
+
+            8. Contato
+            Para questões sobre estes Termos de Serviço, entre em contato através dos nossos meios de contato oficiais.
+          </div>
+        </div>
+
+        <div>
+          <h3 class="legal-title">Política de Privacidade</h3>
+          <div class="scroll-box">Política de Privacidade
+            Última atualização: 4/2/2026
+
+            Importante
+            Esta Política de Privacidade descreve como coletamos, usamos e protegemos suas informações pessoais. Ao usar
+            nossos serviços, você concorda com as práticas descritas nesta política.
+
+            1. Informações que Coletamos
+            Coletamos informações que você nos fornece diretamente, como nome, e-mail, celular, cidade, estado,
+            informações de pagamento e detalhes sobre a música que deseja criar.
+
+            2. Como Usamos suas Informações
+            Usamos suas informações para: criar e entregar sua música personalizada, processar pagamentos, enviar
+            atualizações sobre seu pedido e melhorar nossos serviços.
+
+            3. Compartilhamento de Informações
+            Não vendemos, alugamos ou compartilhamos suas informações pessoais com terceiros, exceto quando necessário
+            para processar pagamentos (Mercado Pago) ou quando exigido por lei.
+
+            4. Segurança dos Dados
+            Implementamos medidas de segurança técnicas e organizacionais para proteger suas informações pessoais contra
+            acesso não autorizado, alteração, divulgação ou destruição.
+
+            5. Cookies
+            Usamos cookies para melhorar sua experiência no site, manter você conectado e analisar o tráfego do site.
+            Você pode configurar seu navegador para recusar cookies.
+
+            6. Seus Direitos
+            Você tem o direito de acessar, corrigir ou excluir suas informações pessoais a qualquer momento. Entre em
+            contato conosco para exercer esses direitos.
+
+            7. Retenção de Dados
+            Mantemos suas informações pelo tempo necessário para fornecer nossos serviços e cumprir obrigações legais.
+            Músicas criadas são armazenadas por tempo indeterminado.
+
+            8. Alterações nesta Política
+            Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos você sobre mudanças
+            significativas através de e-mail ou aviso em nosso site.
+
+            9. Contato
+            Para questões sobre esta Política de Privacidade ou sobre como tratamos seus dados, entre em contato através
+            dos nossos meios de contato.
+
+            Seus Direitos de Proteção de Dados
+
+            Acesso aos Dados
+            Você pode solicitar uma cópia dos dados pessoais que temos sobre você.
+
+            Exclusão de Dados
+            Você pode solicitar a exclusão de seus dados pessoais em determinadas circunstâncias. E seus dados poderão
+            ser excluídos automaticamente de nossos sistemas a qualquer momento.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas Frequentes -->
+  <section class="section-wrap">
+    <div class="section">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <p class="section-subtitle">Tudo que você precisa saber sobre criar sua música personalizada</p>
+
+      <div class="faq-box" id="faq">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>⏱️ Qual é o prazo para receber minha música?</span>
+            <svg class="accordion-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">O prazo de entrega estabelecido nos Termos de Serviço é de até 48 horas úteis
+            após a confirmação do pagamento.</div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>✏️ Posso solicitar alterações após receber a música?</span>
+            <svg class="accordion-chevron" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">Sim, oferecemos uma revisão gratuita caso você deseje ajustes na sua música
+            personalizada.</div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>💼 Posso usar a música comercialmente?</span>
+            <svg class="accordion-chevron" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">Sim! Você recebe licença perpétua e irrevogável para uso pessoal e comercial da
+            música criada.</div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>📩 Como a música é entregue?</span>
+            <svg class="accordion-chevron" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">A entrega é feita digitalmente através dos contatos informados no formulário
+            (e-mail e WhatsApp).</div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>💳 Quais são as formas de pagamento?</span>
+            <svg class="accordion-chevron" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">Os pagamentos são processados de forma segura através do Mercado Pago.</div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>🔒 O site é seguro?</span>
+            <svg class="accordion-chevron" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="accordion-content">Sim. Utilizamos medidas de segurança para proteger seus dados e processamento
+            de pagamentos via Mercado Pago.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr id="criar" class="divider" />
+
+  <!-- Formulário -->
+  <section class="section-wrap">
+    <div class="section">
+      <h2 class="section-title">Vamos Começar?</h2>
+      <p class="section-subtitle">Preencha todos os campos abaixo para criarmos sua música com a qualidade que você
+        merece</p>
+
+      <form id="mysong-form" class="form-grid">
+        <!-- Coluna 1: Homenagem -->
+        <div class="form-col">
+          <h3>Homenagem</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="destinatario">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              Homenageado
+            </label>
+            <select id="destinatario" name="destinatario" class="form-control" required>
+              <option value="">Selecione uma opção</option>
+              <option value="Namorado(a)">Namorado(a)</option>
+              <option value="Esposo(a)">Esposo(a)</option>
+              <option value="Mãe">Mãe</option>
+              <option value="Pai">Pai</option>
+              <option value="Filho(a)">Filho(a)</option>
+              <option value="Amigo(a)">Amigo(a)</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="nome_destinatario">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Nome da Pessoa Homenageada
+            </label>
+            <input id="nome_destinatario" name="nome_destinatario" type="text" maxlength="50" class="form-control"
+              placeholder="Digite o nome da pessoa que será homenageada" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="momentos_especiais">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 2v4" />
+                <path d="M16 2v4" />
+                <rect width="18" height="18" x="3" y="4" rx="2" />
+                <path d="M3 10h18" />
+              </svg>
+              Momentos
+            </label>
+            <textarea id="momentos_especiais" name="momentos_especiais" minlength="2" maxlength="700"
+              class="form-control"
+              placeholder="Liste aqui cada um dos momentos marcantes que você deseja que a música retrate..."
+              required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="qualidades_destinatario">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                <path d="M20 2v4" />
+                <path d="M22 4h-4" />
+                <circle cx="4" cy="20" r="2" />
+              </svg>
+              Qualidades
+            </label>
+            <textarea id="qualidades_destinatario" name="qualidades_destinatario" minlength="2" maxlength="500"
+              class="form-control"
+              placeholder="Agora escreva quais são as qualidades que você admira nessa pessoa tão especial..."
+              required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="mensagem_principal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+              </svg>
+              Mensagem
+            </label>
+            <textarea id="mensagem_principal" name="mensagem_principal" minlength="2" maxlength="500"
+              class="form-control"
+              placeholder="Por fim, escreva a mensagem principal que você deseja que essa música transmita..."
+              required></textarea>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Detalhes Musicais e Contatos -->
+        <div class="form-col">
+          <h3>Detalhes Musicais</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="estilo_musical">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              Estilo Musical
+            </label>
+            <select id="estilo_musical" name="estilo_musical" class="form-control" required>
+              <option value="">Selecione uma opção</option>
+              <option value="Axé">Axé</option>
+              <option value="Bossa Nova">Bossa Nova</option>
+              <option value="Forró">Forró</option>
+              <option value="Funk">Funk</option>
+              <option value="Gospel">Gospel</option>
+              <option value="MPB">MPB</option>
+              <option value="Pagode">Pagode</option>
+              <option value="Pop">Pop</option>
+              <option value="Rap / Hip-Hop">Rap / Hip-Hop</option>
+              <option value="Reggae">Reggae</option>
+              <option value="Rock">Rock</option>
+              <option value="Samba">Samba</option>
+              <option value="Sertanejo">Sertanejo</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="voz_cantor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19v3" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+              </svg>
+              Voz do Cantor
+            </label>
+            <select id="voz_cantor" name="voz_cantor" class="form-control" required>
+              <option value="">Selecione uma opção</option>
+              <option value="Masculina">Masculina</option>
+              <option value="Feminina">Feminina</option>
+              <option value="Dueto">Dueto</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="detalhes_musicais">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Musica Exemplar
+            </label>
+            <textarea id="detalhes_musicais" name="detalhes_musicais" maxlength="500" class="form-control"
+              placeholder="Qual musica você conhece que podemos usar de inspiração? Tem algum detalhe que deseja listar, como ritmo, leveda, etc?"
+              required></textarea>
+          </div>
+
+          <h3 style="margin-top: 12px;">Seus Contatos para a Entrega da Música</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="nome">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Seu Nome
+            </label>
+            <input id="nome" name="nome" type="text" maxlength="100" class="form-control"
+              placeholder="Nome completo do comprador" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="estadoUF">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Seu Estado
+            </label>
+            <select id="estadoUF" name="estadoUF" class="form-control" required>
+              <option value="">Selecione uma opção</option>
+              <option value="AC">AC</option>
+              <option value="AL">AL</option>
+              <option value="AP">AP</option>
+              <option value="AM">AM</option>
+              <option value="BA">BA</option>
+              <option value="CE">CE</option>
+              <option value="DF">DF</option>
+              <option value="ES">ES</option>
+              <option value="GO">GO</option>
+              <option value="MA">MA</option>
+              <option value="MT">MT</option>
+              <option value="MS">MS</option>
+              <option value="MG">MG</option>
+              <option value="PA">PA</option>
+              <option value="PB">PB</option>
+              <option value="PR">PR</option>
+              <option value="PE">PE</option>
+              <option value="PI">PI</option>
+              <option value="RJ">RJ</option>
+              <option value="RN">RN</option>
+              <option value="RS">RS</option>
+              <option value="RO">RO</option>
+              <option value="RR">RR</option>
+              <option value="SC">SC</option>
+              <option value="SP">SP</option>
+              <option value="SE">SE</option>
+              <option value="TO">TO</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cidade">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Sua Cidade
+            </label>
+            <input id="cidade" name="cidade" type="text" maxlength="50" class="form-control"
+              placeholder="Digite o nome da cidade" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+              </svg>
+              Seu Email
+            </label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="exemplo@email.com" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="celular">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+              </svg>
+              Seu Celular
+            </label>
+            <input id="celular" name="celular" type="tel" maxlength="15" class="form-control"
+              placeholder="(XX) XXXXX-XXXX" required />
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+            </svg>
+            Criar Minha Música Agora
+          </button>
+
+          <div id="form-feedback" class="form-feedback"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Garantia -->
+  <div class="guarantee">
+    <div class="guarantee-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span>Satisfação total ou seu dinheiro de volta</span>
+    </div>
+    <p>7 dias para ouvir e avaliar se ficou satisfeito com a música</p>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <hr class="divider" />
+    <p class="footer-label">Contato para mais informações:</p>
+
+    <a class="footer-link" href="https://wa.me/5511981675856" target="_blank">
+      <svg style="color:#25D366" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+        <path d="M12 17h.01" />
+      </svg>
+      WhatsApp
+    </a>
+
+    <a class="footer-link" href="https://www.instagram.com/invites/contact/?igsh=fpt69avheabs&utm_content=111zs6zp"
+      target="_blank">
+      <svg style="color:#E74F59" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+      @mysong.criemusica
+    </a>
+
+    <a class="footer-link" href="mailto:mysong.msaas@gmail.com">
+      <svg style="color:#FBBC04" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+      </svg>
+      mysong.msaas@gmail.com
+    </a>
+
+    <p class="copyright">© 2026 MySong. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Accordion do FAQ
+    document.querySelectorAll('.accordion-trigger').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.accordion-item');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // Máscara de celular (XX) XXXXX-XXXX
+    const celularInput = document.getElementById('celular');
+    celularInput.addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 2) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length > 0) {
+        e.target.value = `(${digits}`;
+      }
+    });
+
+    // Envio local do formulário
+    const form = document.getElementById('mysong-form');
+    const feedback = document.getElementById('form-feedback');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Dados do pedido MySong:', data);
+      feedback.style.display = 'block';
+      feedback.textContent = `Pedido preenchido para ${data.nome_destinatario} (${data.estilo_musical}). Veja os dados completos no console do navegador.`;
+    });
+  </script>
+</body>
+
+</html>
