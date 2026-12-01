@@ -38,7 +38,7 @@
   }
   .skip-link:focus { top: 1rem; }
 
-  .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
   section { padding: 5.5rem 0; border-top: 1px solid var(--border); }
   h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
   h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
@@ -86,7 +86,8 @@
   .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
   .hero { padding: 6.5rem 0 5rem; border-top: none; }
-  .hero-content { max-width: 800px; }
+  .hero-content { max-width: 1360px; }
+  .hero h1, .hero .lead { max-width: 920px; }
   .hero .lead { font-size: 1.2rem; margin: 1.5rem 0 2.2rem; color: #d4d4d8; }
 
   .btn {
@@ -111,8 +112,8 @@
   .metric-value span { color: var(--accent-light); }
   .metric-desc { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
 
-  .grid-2 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .grid-3 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-2 { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .grid-3 { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     padding: 1.8rem; transition: transform .25s, border-color .25s;
@@ -161,7 +162,7 @@
 
   .offer-section { background: linear-gradient(180deg, var(--bg) 0%, rgba(79,70,229,.08) 50%, var(--bg) 100%); text-align: center; }
   .offer-card {
-    max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-accent);
+    max-width: 1040px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-accent);
     border-radius: 18px; padding: clamp(2rem, 5vw, 3.5rem); box-shadow: 0 10px 40px rgba(0,0,0,.4);
   }
   .offer-card h2 { margin-bottom: 1rem; }
