@@ -1235,6 +1235,8 @@
   </div>
 
   <script>
+    const PAY_LINK = "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=SEU_PREF_ID";
+
     // Scroll suave + foco no nome do homenageado ao clicar em Comprar
     function focusFirstQuestion() {
       setTimeout(() => {
@@ -1335,12 +1337,19 @@
     // Envio do formulário
     const form = document.getElementById('mysong-form');
     const feedback = document.getElementById('form-feedback');
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      console.log('Dados do pedido MySong:', data);
+      const dados = Object.fromEntries(new FormData(form).entries());
       feedback.style.display = 'block';
-      feedback.textContent = `Pedido pronto para ${data.nome_destinatario} (${data.estilo_musical})! Redirecionando para o pagamento...`;
+      feedback.textContent = 'Redirecionando para o pagamento...';
+      try {
+        await fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dados),
+        });
+      } catch (err) {}
+      window.location.href = PAY_LINK;
     });
 
     // Accordion FAQ
