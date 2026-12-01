@@ -1,7 +1,14 @@
-const ALLOWED_EVENTS = new Set(['visit', 'whatsapp', 'call', 'maps']);
+const ALLOWED_EVENTS = new Set([
+  'visit',
+  'whatsapp',
+  'call',
+  'maps',
+  'field_view',
+  'order_click',
+]);
 
 function parseUserAgent(ua = '') {
-  const device = /Mobile|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'Desktop';
+  const device = /Mobile|Android|iPhone|iPad/i.test(ua) ? 'Celular' : 'Computador';
   let os = 'Desconhecido';
   if (/Windows/i.test(ua)) os = 'Windows';
   else if (/iPhone|iPad|iOS/i.test(ua)) os = 'iOS';
@@ -43,9 +50,15 @@ export default async function handler(req, res) {
     }
   }
 
-  const { event, button } = body || {};
+  const { event, button, field, fieldName } = body || {};
   if (!ALLOWED_EVENTS.has(event)) {
     return res.status(400).end();
+  }
+
+  if (event === 'field_view') {
+    if (!Number.isInteger(field) || field < 1 || field > 10) {
+      return res.status(400).end();
+    }
   }
 
   const cookies = parseCookies(req.headers.cookie || '');
@@ -71,17 +84,31 @@ export default async function handler(req, res) {
     timeStyle: 'medium',
   }).format(new Date());
 
+  let title = '👀 Nova Visita no Site';
+  let color = 0x3e63dd;
   const fields = [
-    { name: 'Evento', value: event, inline: true },
+    { name: 'Dispositivo / SO / Navegador', value: parseUserAgent(ua), inline: false },
     { name: 'País', value: country, inline: true },
     { name: 'Idioma', value: lang, inline: true },
-    { name: 'Dispositivo / OS / Navegador', value: parseUserAgent(ua), inline: false },
-    { name: 'Origem / Referer', value: referer, inline: false },
     { name: 'Horário (Europe/Dublin)', value: timestamp, inline: true },
   ];
 
-  if (event !== 'visit' && button) {
-    fields.push({ name: 'Botão', value: String(button).slice(0, 100), inline: true });
+  if (event === 'visit') {
+    fields.push({ name: 'Origem / Referer', value: referer, inline: false });
+  } else if (event === 'field_view') {
+    title = `📝 Cliente visualizou campo ${field}`;
+    fields.unshift({
+      name: 'Campo',
+      value: fieldName ? `${field} — ${String(fieldName).slice(0, 60)}` : `Campo ${field}`,
+      inline: false,
+    });
+  } else if (event === 'order_click') {
+    title = '🛒 Cliente clicou em Criar Música';
+  } else {
+    title = `📲 Clique em ${event}`;
+    if (button) {
+      fields.push({ name: 'Botão', value: String(button).slice(0, 100), inline: true });
+    }
   }
 
   try {
@@ -89,13 +116,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        embeds: [
-          {
-            title: event === 'visit' ? '👀 Nova Visita no Site' : '🛒 Clique em Botão',
-            color: event === 'visit' ? 0xe9b872 : 0xe07a38,
-            fields,
-          },
-        ],
+        embeds: [{ title, color, fields }],
       }),
     });
   } catch {

@@ -10,6 +10,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "CLARITY_ID_AQUI");
+  </script>
   <style>
     :root {
       --bg-dark: #14110f;
@@ -770,6 +777,160 @@
       color: var(--text-muted);
       white-space: pre-line;
     }
+
+    /* Navegação do formulário responsivo e contadores */
+    .progress-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .progress-bar-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-nav-secondary {
+      background: transparent;
+      color: var(--text-light);
+    }
+
+    .btn-nav-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-nav-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-nav-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .char-counter {
+      display: block;
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      white-space: normal;
+    }
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .summary-item-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .summary-item-value {
+      font-size: 0.94rem;
+      color: var(--text-light);
+      word-break: break-word;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 4px 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .modal-actions {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .btn-nav {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-control {
+        font-size: 16px;
+        padding: 14px 15px;
+      }
+
+      .step-field.is-visible {
+        display: none;
+      }
+
+      .step-field.is-current {
+        display: block;
+      }
+
+      .step-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        background: var(--bg-bottom);
+        border-top: 1px solid var(--border-strong);
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        justify-content: space-between;
+      }
+
+      .step-nav .btn-nav {
+        flex: 1;
+        padding: 13px 16px;
+        font-size: 0.96rem;
+      }
+
+      .footer {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 
@@ -919,12 +1080,20 @@
 
       <div class="form-wrapper">
         <div class="progress-sticky">
-          <div class="progress-header">
-            <span class="progress-label" id="progress-label">Progresso do pedido</span>
-            <span class="progress-percent" id="progress-percent">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-bar-row">
+            <div class="progress-bar-col">
+              <div class="progress-header">
+                <span class="progress-label" id="progress-label">Progresso do pedido</span>
+                <span class="progress-percent" id="progress-percent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <div class="step-nav" id="step-nav">
+              <button type="button" class="btn-nav btn-nav-secondary" id="btn-prev" disabled>Voltar</button>
+              <button type="button" class="btn-nav btn-nav-primary" id="btn-next" disabled>Continuar</button>
+            </div>
           </div>
         </div>
 
@@ -935,8 +1104,8 @@
               <span>1. Qual o nome da pessoa homenageada?</span>
               <span class="field-step-num">Etapa 1 de 10</span>
             </label>
-            <input id="nome_destinatario" name="nome_destinatario" type="text" maxlength="50" class="form-control"
-              placeholder="Ex: Maria Clara" required />
+            <input id="nome_destinatario" name="nome_destinatario" type="text" maxlength="50" autocapitalize="words"
+              data-clarity-mask="true" class="form-control" placeholder="Ex: Maria Clara" required />
           </div>
 
           <!-- 2. Quem é o destinatário -->
@@ -967,8 +1136,9 @@
             </label>
             <span class="field-hint">Datas, viagens, apelidos carinhosos ou histórias marcantes.</span>
             <textarea id="momentos_especiais" name="momentos_especiais" minlength="2" maxlength="700"
-              class="form-control" placeholder="Ex: Nosso primeiro encontro na praia em 2021, as viagens de domingo..."
-              required></textarea>
+              data-clarity-mask="true" class="form-control"
+              placeholder="Ex: Nosso primeiro encontro na praia em 2021, as viagens de domingo..." required></textarea>
+            <span class="char-counter" data-for="momentos_especiais">0 / 700</span>
           </div>
 
           <!-- 4. Qualidades -->
@@ -978,8 +1148,9 @@
               <span class="field-step-num">Etapa 4 de 10</span>
             </label>
             <textarea id="qualidades_destinatario" name="qualidades_destinatario" minlength="2" maxlength="500"
-              class="form-control" placeholder="Ex: Seu sorriso, a forma como cuida da família, sua força..."
-              required></textarea>
+              data-clarity-mask="true" class="form-control"
+              placeholder="Ex: Seu sorriso, a forma como cuida da família, sua força..." required></textarea>
+            <span class="char-counter" data-for="qualidades_destinatario">0 / 500</span>
           </div>
 
           <!-- 5. Mensagem principal -->
@@ -989,8 +1160,9 @@
               <span class="field-step-num">Etapa 5 de 10</span>
             </label>
             <textarea id="mensagem_principal" name="mensagem_principal" minlength="2" maxlength="500"
-              class="form-control" placeholder="Ex: Que eu te amo muito e quero passar a vida ao seu lado."
-              required></textarea>
+              data-clarity-mask="true" class="form-control"
+              placeholder="Ex: Que eu te amo muito e quero passar a vida ao seu lado." required></textarea>
+            <span class="char-counter" data-for="mensagem_principal">0 / 500</span>
           </div>
 
           <!-- 6. Estilo musical -->
@@ -1039,8 +1211,10 @@
               <span>8. Algum detalhe extra? (Opcional)</span>
               <span class="field-step-num">Etapa 8 de 10</span>
             </label>
-            <textarea id="detalhes_musicais" name="detalhes_musicais" maxlength="500" class="form-control"
+            <textarea id="detalhes_musicais" name="detalhes_musicais" maxlength="500" data-clarity-mask="true"
+              class="form-control"
               placeholder="Ex: Quero que a música seja bem animada ou mais calma e romântica (pode deixar em branco se preferir)."></textarea>
+            <span class="char-counter" data-for="detalhes_musicais">0 / 500</span>
           </div>
 
           <!-- 9. Seu nome -->
@@ -1049,8 +1223,8 @@
               <span>9. Qual o seu nome?</span>
               <span class="field-step-num">Etapa 9 de 10</span>
             </label>
-            <input id="nome" name="nome" type="text" maxlength="100" class="form-control"
-              placeholder="Seu nome completo" required />
+            <input id="nome" name="nome" type="text" maxlength="100" autocapitalize="words" data-clarity-mask="true"
+              class="form-control" placeholder="Seu nome completo" required />
           </div>
 
           <!-- 10. E-mail ou WhatsApp -->
@@ -1060,10 +1234,10 @@
               <span class="field-step-num">Etapa 10 de 10</span>
             </label>
             <div style="display: flex; flex-direction: column; gap: 12px;">
-              <input id="email" name="email" type="email" class="form-control" placeholder="Seu melhor e-mail"
-                required />
-              <input id="celular" name="celular" type="tel" maxlength="15" class="form-control"
-                placeholder="WhatsApp: (11) 99999-9999" required />
+              <input id="email" name="email" type="email" inputmode="email" data-clarity-mask="true"
+                class="form-control" placeholder="Seu melhor e-mail" required />
+              <input id="celular" name="celular" type="tel" inputmode="tel" maxlength="15" data-clarity-mask="true"
+                class="form-control" placeholder="WhatsApp: (11) 99999-9999" required />
             </div>
           </div>
 
@@ -1234,8 +1408,57 @@
     </div>
   </div>
 
+  <!-- Modal Confira seu pedido -->
+  <div class="modal-backdrop" id="modal-confirmar" role="dialog" aria-modal="true" aria-labelledby="title-confirmar">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="title-confirmar">Confira seu pedido</h3>
+        <button type="button" class="modal-close" id="btn-close-confirmar" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-list" id="summary-list"></div>
+        <div class="summary-total">
+          <span>Valor total</span>
+          <span>R$ 39,90</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-nav btn-nav-secondary" id="btn-corrigir">Corrigir dados</button>
+        <button type="button" class="btn-nav btn-nav-primary" id="btn-confirmar-pagar">Confirmar e pagar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PAY_LINK = "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=SEU_PREF_ID";
+
+    function sendTrack(payload) {
+      try {
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        navigator.sendBeacon('/api/track', blob);
+      } catch (e) {}
+    }
+
+    const viewedFields = new Set();
+    const FIELD_NAMES = [
+      'Nome do homenageado',
+      'Relação',
+      'Momentos especiais',
+      'Qualidades',
+      'Mensagem principal',
+      'Estilo musical',
+      'Voz do cantor',
+      'Detalhes musicais',
+      'Seu nome',
+      'E-mail e WhatsApp',
+    ];
+
+    function trackFieldView(stepIndex) {
+      const fieldNum = stepIndex + 1;
+      if (fieldNum < 1 || fieldNum > 10 || viewedFields.has(fieldNum)) return;
+      viewedFields.add(fieldNum);
+      sendTrack({ event: 'field_view', field: fieldNum, fieldName: FIELD_NAMES[stepIndex] });
+    }
 
     // Scroll suave + foco no nome do homenageado ao clicar em Comprar
     function focusFirstQuestion() {
@@ -1248,12 +1471,15 @@
     document.getElementById('hero-buy-btn').addEventListener('click', focusFirstQuestion);
     document.getElementById('nav-buy-btn').addEventListener('click', focusFirstQuestion);
 
-    // Formulário Multi-step Progressivo com Barra de Porcentagem
+    // Formulário Multi-step Responsivo
     const steps = Array.from(document.querySelectorAll('.step-field'));
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
     const submitWrap = document.getElementById('submit-wrap');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
     const totalSteps = steps.length;
+    let currentStep = 0;
 
     function isStepFilled(stepEl) {
       if (stepEl.dataset.optional === 'true') {
@@ -1272,6 +1498,32 @@
       });
     }
 
+    function setCurrentStep(index, shouldScroll) {
+      currentStep = Math.max(0, Math.min(index, totalSteps - 1));
+      steps.forEach((s, i) => {
+        s.classList.toggle('is-current', i === currentStep);
+      });
+      trackFieldView(currentStep);
+
+      if (shouldScroll) {
+        const targetStep = steps[currentStep];
+        if (window.innerWidth <= 768) {
+          targetStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const firstControl = targetStep.querySelector('input, select, textarea');
+        if (firstControl) {
+          setTimeout(() => firstControl.focus({ preventScroll: true }), 250);
+        }
+      }
+      updateNavButtons();
+    }
+
+    function updateNavButtons() {
+      btnPrev.disabled = currentStep === 0;
+      const currentValid = isStepFilled(steps[currentStep]);
+      btnNext.disabled = !currentValid || currentStep === totalSteps - 1;
+    }
+
     function updateProgressiveForm() {
       let highestUnlocked = 0;
       let completedCount = 0;
@@ -1283,14 +1535,13 @@
         if (i === 0 || i <= highestUnlocked) {
           step.classList.remove('is-hidden');
           step.classList.add('is-visible');
+          trackFieldView(i);
         }
 
         if (filled && i === highestUnlocked) {
           highestUnlocked = Math.min(i + 1, totalSteps - 1);
         }
 
-        // Para a barra de porcentagem, contamos etapas obrigatórias preenchidas
-        // e a etapa opcional quando já foi alcançada
         if (step.dataset.optional === 'true') {
           if (i < highestUnlocked || (i === highestUnlocked && steps[i].querySelector('textarea').value.trim().length > 0)) {
             completedCount++;
@@ -1311,13 +1562,49 @@
       } else {
         submitWrap.classList.remove('is-ready');
       }
+      updateNavButtons();
     }
 
-    steps.forEach((step) => {
+    btnPrev.addEventListener('click', () => {
+      if (currentStep > 0) setCurrentStep(currentStep - 1, true);
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentStep < totalSteps - 1 && isStepFilled(steps[currentStep])) {
+        setCurrentStep(currentStep + 1, true);
+      }
+    });
+
+    steps.forEach((step, idx) => {
       step.querySelectorAll('input, select, textarea').forEach((el) => {
         el.addEventListener('input', updateProgressiveForm);
         el.addEventListener('change', updateProgressiveForm);
+        el.addEventListener('focus', () => {
+          currentStep = idx;
+          steps.forEach((s, i) => s.classList.toggle('is-current', i === idx));
+          updateNavButtons();
+        });
+        if (el.tagName === 'INPUT') {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && currentStep < totalSteps - 1 && isStepFilled(steps[currentStep])) {
+              e.preventDefault();
+              setCurrentStep(currentStep + 1, true);
+            }
+          });
+        }
       });
+    });
+
+    // Contadores de caracteres
+    document.querySelectorAll('.char-counter').forEach((counter) => {
+      const target = document.getElementById(counter.dataset.for);
+      if (!target) return;
+      const max = target.getAttribute('maxlength') || '';
+      const updateCounter = () => {
+        counter.textContent = `${target.value.length} / ${max}`;
+      };
+      target.addEventListener('input', updateCounter);
+      updateCounter();
     });
 
     // Máscara de celular (XX) XXXXX-XXXX
@@ -1334,22 +1621,98 @@
       updateProgressiveForm();
     });
 
-    // Envio do formulário
+    // Modal de Conferência e Envio
     const form = document.getElementById('mysong-form');
-    const feedback = document.getElementById('form-feedback');
-    form.addEventListener('submit', async (e) => {
+    const modalConfirmar = document.getElementById('modal-confirmar');
+    const summaryList = document.getElementById('summary-list');
+    const btnCorrigir = document.getElementById('btn-corrigir');
+    const btnCloseConfirmar = document.getElementById('btn-close-confirmar');
+    const btnConfirmarPagar = document.getElementById('btn-confirmar-pagar');
+    let pendingDados = null;
+
+    function openConfirmModal(dados) {
+      pendingDados = dados;
+      summaryList.textContent = '';
+      const items = [
+        ['Homenageado', dados.nome_destinatario],
+        ['Relação', dados.destinatario],
+        ['Momentos especiais', dados.momentos_especiais],
+        ['Qualidades', dados.qualidades_destinatario],
+        ['Mensagem principal', dados.mensagem_principal],
+        ['Estilo musical', dados.estilo_musical],
+        ['Voz do cantor', dados.voz_cantor],
+        ['Detalhes musicais', dados.detalhes_musicais || '—'],
+        ['Seu nome', dados.nome],
+        ['E-mail', dados.email],
+        ['WhatsApp', dados.celular],
+      ];
+
+      items.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'summary-item';
+        const l = document.createElement('div');
+        l.className = 'summary-item-label';
+        l.textContent = label;
+        const v = document.createElement('div');
+        v.className = 'summary-item-value';
+        v.textContent = value || '—';
+        row.appendChild(l);
+        row.appendChild(v);
+        summaryList.appendChild(row);
+      });
+
+      modalConfirmar.classList.add('open');
+      btnConfirmarPagar.disabled = false;
+      btnConfirmarPagar.textContent = 'Confirmar e pagar';
+      btnCorrigir.focus();
+    }
+
+    function closeConfirmModal() {
+      modalConfirmar.classList.remove('open');
+    }
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
+      sendTrack({ event: 'order_click' });
       const dados = Object.fromEntries(new FormData(form).entries());
-      feedback.style.display = 'block';
-      feedback.textContent = 'Redirecionando para o pagamento...';
+      openConfirmModal(dados);
+    });
+
+    btnCorrigir.addEventListener('click', closeConfirmModal);
+    btnCloseConfirmar.addEventListener('click', closeConfirmModal);
+
+    btnConfirmarPagar.addEventListener('click', async () => {
+      if (!pendingDados) return;
+      btnConfirmarPagar.disabled = true;
+      btnConfirmarPagar.textContent = 'Processando...';
       try {
         await fetch('/api/notify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dados),
+          body: JSON.stringify(pendingDados),
         });
       } catch (err) {}
       window.location.href = PAY_LINK;
+    });
+
+    // Focus trap e Esc no modal de conferência
+    modalConfirmar.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeConfirmModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = [btnCloseConfirmar, btnCorrigir, btnConfirmarPagar].filter((el) => !el.disabled);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     // Accordion FAQ
@@ -1377,26 +1740,19 @@
       });
     });
 
+    setCurrentStep(0, false);
     updateProgressiveForm();
 
     // Rastreamento server-side (visit + cliques em botões)
-    (function () {
-      function sendTrack(payload) {
-        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-        navigator.sendBeacon('/api/track', blob);
-      }
-
-      sendTrack({ event: 'visit' });
-
-      document.addEventListener('click', (e) => {
-        const target = e.target.closest('[data-track]');
-        if (!target) return;
-        const event = target.getAttribute('data-track');
-        if (!event) return;
-        const button = (target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
-        sendTrack({ event, button });
-      });
-    })();
+    sendTrack({ event: 'visit' });
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-track]');
+      if (!target) return;
+      const event = target.getAttribute('data-track');
+      if (!event) return;
+      const button = (target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      sendTrack({ event, button });
+    });
   </script>
 </body>
 
