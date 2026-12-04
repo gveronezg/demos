@@ -1,0 +1,3 @@
+# .gitignore – arquivos que não devem ser versionados
+.env
+.env.local
