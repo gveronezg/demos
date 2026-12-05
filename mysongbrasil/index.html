@@ -60,7 +60,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
@@ -82,6 +81,7 @@
       min-height: 100vh;
       line-height: 1.6;
       overflow-x: hidden;
+      overflow-x: clip;
       background: linear-gradient(180deg, var(--bg) 0%, #1A0846 45%, var(--bg) 100%);
     }
 
@@ -360,7 +360,6 @@
     }
 
     .audio-card {
-      backdrop-filter: blur(10px);
       background: var(--glass);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
@@ -410,7 +409,6 @@
     }
 
     .feature-card {
-      backdrop-filter: blur(10px);
       background: var(--glass);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
@@ -459,8 +457,7 @@
     .form-wrapper {
       max-width: 680px;
       margin: 0 auto;
-      background: rgba(30, 10, 79, 0.78);
-      backdrop-filter: blur(14px);
+      background: rgba(30, 10, 79, 0.92);
       border: 1px solid rgba(185, 132, 255, 0.38);
       border-radius: var(--radius-lg);
       padding: 36px 32px;
@@ -585,26 +582,22 @@
       animation: shake 0.3s ease;
     }
 
-    /* Navegação do carrossel: dentro do card; vira barra colada no teclado quando ele abre */
-    .step-nav-slot {
-      margin-top: 18px;
-      height: 50px;
-    }
-
+    /* Navegação do carrossel: dentro do card, colada no campo */
     .step-nav {
       display: flex;
       align-items: stretch;
-      gap: 10px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .step-nav .btn-nav {
-      min-height: 50px;
-      padding: 0 20px;
-      font-size: 0.98rem;
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .step-nav .btn-nav-primary {
@@ -619,40 +612,12 @@
       opacity: 0.45;
     }
 
+    /* Só esconde a navbar enquanto digita (transform: não mexe no layout, não causa pulo) */
     html.kb-open .navbar {
       transform: translateY(-100%);
     }
 
-    html.kb-open .step-nav-slot {
-      height: 0;
-      margin-top: 0;
-    }
-
-    html.kb-open .step-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: var(--kb, 0px);
-      z-index: 950;
-      padding: 10px max(14px, calc((100vw - 680px) / 2));
-      background: var(--panel-solid);
-      border-top: 1px solid var(--line-strong);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    html.kb-open .form-wrapper {
-      padding: 16px 14px 14px;
-    }
-
-    html.kb-open .progress-sticky {
-      margin-bottom: 10px;
-    }
-
-    html.kb-open textarea.form-control {
-      min-height: 72px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+        @media (prefers-reduced-motion: reduce) {
 
       .carousel-viewport,
       .carousel-track,
@@ -766,7 +731,6 @@
     }
 
     .accordion-item {
-      backdrop-filter: blur(10px);
       background: var(--glass);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
@@ -1036,7 +1000,33 @@
     @media (max-width: 768px) {
       .form-control {
         font-size: 16px;
-        padding: 14px 15px;
+        padding: 12px 14px;
+      }
+
+      .form-wrapper {
+        padding: 18px 16px 16px;
+      }
+
+      .progress-sticky {
+        margin-bottom: 12px;
+      }
+
+      .field-label {
+        font-size: 1rem;
+        margin-bottom: 6px;
+      }
+
+      .field-hint {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+      }
+
+      textarea.form-control {
+        min-height: 76px;
+      }
+
+      .char-counter {
+        margin-top: 4px;
       }
     }
   </style>
@@ -1197,7 +1187,7 @@
           </div>
         </div>
 
-        <form id="mysong-form" novalidate>
+        <form id="mysong-form" novalidate autocomplete="off">
           <div class="carousel-viewport" id="carousel-viewport">
             <div class="carousel-track" id="carousel-track">
           <!-- 1. Nome do homenageado -->
@@ -1205,7 +1195,7 @@
             <label class="field-label" for="nome_destinatario">
               <span>Qual o nome da pessoa homenageada?</span>
             </label>
-            <input id="nome_destinatario" name="nome_destinatario" type="text" enterkeyhint="next" maxlength="50" autocapitalize="words"
+            <input autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="nome_destinatario" name="nome_destinatario" autocorrect="off" spellcheck="false" type="text" enterkeyhint="next" maxlength="50" autocapitalize="words"
               data-clarity-mask="true" class="form-control" placeholder="Ex: Maria Clara" required />
           </div>
 
@@ -1214,7 +1204,7 @@
             <label class="field-label" for="destinatario">
               <span>Quem é essa pessoa para você?</span>
             </label>
-            <select id="destinatario" name="destinatario" class="form-control" required>
+            <select autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="destinatario" name="destinatario" class="form-control" required>
               <option value="">Selecione...</option>
               <option value="Namorado(a)">Namorado(a)</option>
               <option value="Esposo(a)">Esposo(a)</option>
@@ -1233,8 +1223,8 @@
             <label class="field-label" for="momentos_especiais">
               <span>Quais momentos especiais vocês viveram juntos?</span>
             </label>
-            <span class="field-hint">Datas, viagens, apelidos carinhosos ou histórias marcantes.</span>
-            <textarea id="momentos_especiais" name="momentos_especiais" minlength="2" maxlength="700"
+            <span class="field-hint">Datas, viagens, apelidos, histórias marcantes.</span>
+            <textarea autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="momentos_especiais" name="momentos_especiais" minlength="2" maxlength="700"
               data-clarity-mask="true" class="form-control"
               placeholder="Ex: Nosso primeiro encontro na praia em 2021, as viagens de domingo..." required></textarea>
             <span class="char-counter" data-for="momentos_especiais">0 / 700</span>
@@ -1245,7 +1235,7 @@
             <label class="field-label" for="qualidades_destinatario">
               <span>O que você mais admira nessa pessoa?</span>
             </label>
-            <textarea id="qualidades_destinatario" name="qualidades_destinatario" minlength="2" maxlength="500"
+            <textarea autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="qualidades_destinatario" name="qualidades_destinatario" minlength="2" maxlength="500"
               data-clarity-mask="true" class="form-control"
               placeholder="Ex: Seu sorriso, a forma como cuida da família, sua força..." required></textarea>
             <span class="char-counter" data-for="qualidades_destinatario">0 / 500</span>
@@ -1256,7 +1246,7 @@
             <label class="field-label" for="mensagem_principal">
               <span>Qual mensagem principal a música deve transmitir?</span>
             </label>
-            <textarea id="mensagem_principal" name="mensagem_principal" minlength="2" maxlength="500"
+            <textarea autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="mensagem_principal" name="mensagem_principal" minlength="2" maxlength="500"
               data-clarity-mask="true" class="form-control"
               placeholder="Ex: Que eu te amo muito e quero passar a vida ao seu lado." required></textarea>
             <span class="char-counter" data-for="mensagem_principal">0 / 500</span>
@@ -1267,7 +1257,7 @@
             <label class="field-label" for="estilo_musical">
               <span>Qual estilo musical você prefere?</span>
             </label>
-            <select id="estilo_musical" name="estilo_musical" class="form-control" required>
+            <select autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="estilo_musical" name="estilo_musical" class="form-control" required>
               <option value="">Escolha o estilo...</option>
               <option value="Sertanejo">Sertanejo</option>
               <option value="Sertanejo Universitário">Sertanejo Universitário</option>
@@ -1292,7 +1282,7 @@
             <label class="field-label" for="voz_cantor">
               <span>Qual voz você prefere na música?</span>
             </label>
-            <select id="voz_cantor" name="voz_cantor" class="form-control" required>
+            <select autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="voz_cantor" name="voz_cantor" class="form-control" required>
               <option value="">Selecione a voz...</option>
               <option value="Masculina">Voz Masculina</option>
               <option value="Feminina">Voz Feminina</option>
@@ -1305,7 +1295,7 @@
             <label class="field-label" for="detalhes_musicais">
               <span>Algum detalhe extra? (Opcional)</span>
             </label>
-            <textarea id="detalhes_musicais" name="detalhes_musicais" maxlength="500" data-clarity-mask="true"
+            <textarea autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="detalhes_musicais" name="detalhes_musicais" maxlength="500" data-clarity-mask="true"
               class="form-control"
               placeholder="Ex: Quero que a música seja bem animada ou mais calma e romântica (pode deixar em branco se preferir)."></textarea>
             <span class="char-counter" data-for="detalhes_musicais">0 / 500</span>
@@ -1316,7 +1306,7 @@
             <label class="field-label" for="nome">
               <span>Qual o seu nome?</span>
             </label>
-            <input id="nome" name="nome" type="text" enterkeyhint="next" maxlength="100" autocapitalize="words" data-clarity-mask="true"
+            <input autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="nome" name="nome" autocorrect="off" spellcheck="false" type="text" enterkeyhint="next" maxlength="100" autocapitalize="words" data-clarity-mask="true"
               class="form-control" placeholder="Seu nome completo" required />
           </div>
 
@@ -1326,9 +1316,9 @@
               <span>E-mail ou WhatsApp para entrega</span>
             </label>
             <div style="display: flex; flex-direction: column; gap: 12px;">
-              <input id="email" name="email" type="email" enterkeyhint="next" inputmode="email" data-clarity-mask="true"
+              <input autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="email" name="email" autocorrect="off" spellcheck="false" autocapitalize="none" type="text" enterkeyhint="next" inputmode="email" data-clarity-mask="true"
                 class="form-control" placeholder="Seu melhor e-mail" required />
-              <input id="celular" name="celular" type="tel" enterkeyhint="done" inputmode="tel" maxlength="15" data-clarity-mask="true"
+              <input autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" id="celular" name="celular" autocorrect="off" spellcheck="false" type="text" enterkeyhint="done" inputmode="tel" maxlength="15" data-clarity-mask="true"
                 class="form-control" placeholder="WhatsApp: (11) 99999-9999" required />
             </div>
           </div>
@@ -1337,7 +1327,7 @@
           </div>
 
           <!-- Navegação do carrossel -->
-          <div class="step-nav-slot">
+          <div>
             <div class="step-nav" id="step-nav">
               <button type="button" class="btn-nav btn-nav-secondary" id="btn-prev" hidden>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -1565,12 +1555,25 @@
     }
 
 // ===== Formulário em carrossel lateral =====
+
+    // ---------- AJUSTES DO SCROLL AUTOMÁTICO (mexa aqui) ----------
+    const AUTO_SCROLL = {
+      enabled: true,           // false = o site nunca rola sozinho ao preencher
+      duration: 350,           // ms da animação (0 = vai direto, sem animar)
+      keyboardGap: 10,         // px de folga entre o card e o teclado
+      topGap: 12,              // px de folga no topo se o card for maior que a área visível
+      keyboardMinHeight: 100,  // px: abaixo disso não consideramos que o teclado está aberto
+      keyboardWaitMs: 1200,    // quanto esperar o teclado abrir antes de desistir
+      nudgeIfHidden: true      // se algo (ex.: mensagem de erro) empurrar o botão para trás do teclado, rola só o mínimo p/ aparecer
+    };
+    // O scroll automático acontece UMA vez ao entrar no formulário e é cancelado
+    // assim que o dedo/mouse toca na rolagem. Trocar de etapa nunca rola a página.
+
     const steps = Array.from(document.querySelectorAll('.step-field'));
     const root = document.documentElement;
     const formWrapper = document.querySelector('.form-wrapper');
     const viewport = document.getElementById('carousel-viewport');
     const track = document.getElementById('carousel-track');
-    const stepNav = document.getElementById('step-nav');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
     const progressLabel = document.getElementById('progress-label');
@@ -1584,13 +1587,68 @@
     let currentStep = 0;
     let maxReached = 0;
 
-    // Validação por etapa: devolve o primeiro campo inválido (ou null)
+    // ---------- Animador de scroll próprio (cancelável pelo usuário) ----------
+    let scrollAnim = null;
+
+    function cancelAutoScroll() {
+      if (scrollAnim) {
+        cancelAnimationFrame(scrollAnim);
+        scrollAnim = null;
+      }
+    }
+
+    function autoScrollTo(y) {
+      cancelAutoScroll();
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const target = Math.max(0, Math.min(y, maxY));
+      const start = window.scrollY;
+      const dist = target - start;
+      if (Math.abs(dist) < 3) return;
+      if (reduceMotion || AUTO_SCROLL.duration <= 0) {
+        window.scrollTo(0, target);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / AUTO_SCROLL.duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        window.scrollTo(0, start + dist * eased);
+        scrollAnim = p < 1 ? requestAnimationFrame(tick) : null;
+      };
+      scrollAnim = requestAnimationFrame(tick);
+    }
+
+    // Se o usuário encostar na rolagem, o site larga o controle na hora
+    let pendingAlign = false;
+    window.addEventListener('touchstart', cancelAutoScroll, { passive: true });
+    window.addEventListener('touchmove', () => { cancelAutoScroll(); pendingAlign = false; }, { passive: true });
+    window.addEventListener('wheel', () => { cancelAutoScroll(); pendingAlign = false; }, { passive: true });
+
+    // Links internos do menu (#exemplos, #faq...) com a mesma animação
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      if (a.id === 'hero-buy-btn' || a.id === 'nav-buy-btn') return;
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        const navbar = document.querySelector('.navbar');
+        if (href === '#') {
+          e.preventDefault();
+          autoScrollTo(0);
+          return;
+        }
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        autoScrollTo(target.getBoundingClientRect().top + window.scrollY - (navbar ? navbar.offsetHeight : 0) + 1);
+      });
+    });
+
+    // ---------- Validação por etapa ----------
     function getInvalid(stepEl) {
       if (stepEl.dataset.optional === 'true') return null;
       const controls = Array.from(stepEl.querySelectorAll('input, select, textarea'));
       for (const el of controls) {
         const val = el.value.trim();
-        if (el.type === 'email') {
+        if (el.id === 'email') {
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return { el, msg: 'Digite um e-mail válido.' };
         } else if (el.id === 'celular') {
           if (val.replace(/\D/g, '').length < 10) return { el, msg: 'Informe o WhatsApp com DDD.' };
@@ -1605,7 +1663,6 @@
       return !getInvalid(stepEl);
     }
 
-    // Mensagens de erro e atributos de acessibilidade por slide
     steps.forEach((step, i) => {
       step.setAttribute('role', 'group');
       step.setAttribute('aria-roledescription', 'etapa');
@@ -1622,6 +1679,7 @@
       stepEl.querySelectorAll('.form-control').forEach((c) => c.classList.remove('is-invalid'));
       invalid.el.classList.add('is-invalid');
       invalid.el.focus({ preventScroll: true });
+      setTimeout(nudgeIfHidden, 80);
     }
 
     function clearError(stepEl) {
@@ -1629,7 +1687,7 @@
       stepEl.querySelectorAll('.is-invalid').forEach((c) => c.classList.remove('is-invalid'));
     }
 
-    // Altura do carrossel acompanha a altura do slide atual
+    // Altura do carrossel acompanha o slide atual
     function syncHeight() {
       viewport.style.height = `${steps[currentStep].offsetHeight}px`;
     }
@@ -1641,81 +1699,118 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeight);
     window.addEventListener('load', syncHeight);
 
-    // Teclado virtual: calcula a altura ocupada e marca <html class="kb-open">
-    function computeKeyboardHeight() {
+    // ---------- Teclado + alinhamento (uma vez só) ----------
+    function keyboardHeight() {
       const vv = window.visualViewport;
-      if (!vv) return 0;
-      return Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      // não depende de offsetTop (que muda quando se rola com o teclado aberto)
+      if (!vv || vv.scale > 1.05) return 0;
+      return Math.max(0, Math.round(window.innerHeight - vv.height));
     }
 
+    function isTyping() {
+      const a = document.activeElement;
+      return !!a && formWrapper.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName);
+    }
+
+    // Só esconde a navbar (transform). Não altera medidas da página.
     function updateKeyboardState() {
-      const kb = computeKeyboardHeight();
-      const active = document.activeElement;
-      const typing = !!active && formWrapper.contains(active) && /^(INPUT|TEXTAREA)$/.test(active.tagName);
-      const open = typing && kb > 80;
-      root.style.setProperty('--kb', `${kb}px`);
+      const open = isTyping() && keyboardHeight() >= AUTO_SCROLL.keyboardMinHeight;
       root.classList.toggle('kb-open', open);
       return open;
     }
 
-    // Centraliza o card dinâmico na área realmente visível (descontando navbar / barra do teclado)
-    function centerForm(force) {
+    // Altura que o card teria com o slide mais alto: reservamos esse espaço de uma vez,
+    // assim trocar de etapa nunca empurra os botões para baixo do teclado.
+    function cardReserve() {
+      const tallest = Math.max(...steps.map((s) => s.offsetHeight));
+      return (formWrapper.offsetHeight - viewport.offsetHeight) + tallest;
+    }
+
+    function alignToForm() {
+      if (!AUTO_SCROLL.enabled) return;
       const vv = window.visualViewport;
-      const vTop = vv ? vv.offsetTop : 0;
-      const vH = vv ? vv.height : window.innerHeight;
-      const open = root.classList.contains('kb-open');
-      const navbar = document.querySelector('.navbar');
-      const topInset = open ? 0 : (navbar ? navbar.offsetHeight : 0);
-      const bottomInset = open ? stepNav.offsetHeight : 0;
-      const avail = vH - topInset - bottomInset;
+      const visTop = vv ? vv.offsetTop : 0;
+      const visH = vv ? vv.height : window.innerHeight;
+      const kbOpen = updateKeyboardState();
       const r = formWrapper.getBoundingClientRect();
-      const margin = 12;
+      const navbar = document.querySelector('.navbar');
+      const topInset = kbOpen ? 0 : (navbar ? navbar.offsetHeight : 0);
 
-      if (!force && r.top >= vTop + topInset && r.bottom <= vTop + vH - bottomInset) return;
-
-      const delta = (r.height + margin * 2 >= avail)
-        ? r.top - (vTop + topInset + margin)
-        : (r.top + r.height / 2) - (vTop + topInset + avail / 2);
-
-      if (Math.abs(delta) < 4) return;
-      window.scrollBy({ top: delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+      let wantedTop; // onde o topo do card deve ficar, relativo ao topo da área visível
+      if (kbOpen) {
+        // card encostado logo acima do teclado (botões perto do campo)
+        wantedTop = Math.max(visH - AUTO_SCROLL.keyboardGap - cardReserve(), AUTO_SCROLL.topGap);
+      } else {
+        // sem teclado: centraliza na área visível
+        wantedTop = topInset + Math.max(AUTO_SCROLL.topGap, (visH - topInset - r.height) / 2);
+      }
+      const delta = (r.top - visTop) - wantedTop;
+      if (Math.abs(delta) < 3) return;
+      autoScrollTo(window.scrollY + delta);
     }
 
-    let recenterTimer;
-    function scheduleRecenter(force, delay) {
-      clearTimeout(recenterTimer);
-      recenterTimer = setTimeout(() => centerForm(force), delay);
+    // Empurrão mínimo: só age se o botão ficou atrás do teclado. Não recentraliza.
+    function nudgeIfHidden() {
+      if (!AUTO_SCROLL.enabled || !AUTO_SCROLL.nudgeIfHidden) return;
+      const vv = window.visualViewport;
+      if (!vv || !root.classList.contains('kb-open')) return;
+      const over = btnNext.getBoundingClientRect().bottom + AUTO_SCROLL.keyboardGap - (vv.offsetTop + vv.height);
+      if (over > 2) autoScrollTo(window.scrollY + over);
     }
 
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', () => {
-        updateKeyboardState();
-        if (formWrapper.contains(document.activeElement)) scheduleRecenter(true, 90);
-      });
-      window.visualViewport.addEventListener('scroll', updateKeyboardState);
+    let alignTimer = null;
+    let fallbackTimer = null;
+
+    function requestAlign() {
+      pendingAlign = true;
+      clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => {
+        if (!pendingAlign) return;
+        pendingAlign = false;
+        alignToForm();
+      }, AUTO_SCROLL.keyboardWaitMs);
     }
+
+    function onViewportResize() {
+      const open = updateKeyboardState();
+      if (!pendingAlign || !open) return; // depois do primeiro alinhamento, resize nunca rola a página
+      clearTimeout(alignTimer);
+      alignTimer = setTimeout(() => {
+        if (!pendingAlign) return;
+        pendingAlign = false;
+        clearTimeout(fallbackTimer);
+        alignToForm();
+      }, 150);
+    }
+
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewportResize);
     window.addEventListener('resize', () => {
       syncHeight();
       updateKeyboardState();
     });
-    formWrapper.addEventListener('focusin', updateKeyboardState);
+
+    formWrapper.addEventListener('focusin', (e) => {
+      updateKeyboardState();
+      // entrou no formulário vindo de fora → alinha uma vez; trocar de campo por dentro não rola nada
+      const from = e.relatedTarget;
+      if (!from || !formWrapper.contains(from)) requestAlign();
+    });
     formWrapper.addEventListener('focusout', () => setTimeout(updateKeyboardState, 120));
 
-    // Evita que os botões roubem o foco (mantém o teclado aberto ao tocar em Voltar/Próximo)
+    // Evita que Voltar/Próximo roubem o foco (mantém o teclado aberto)
     [btnPrev, btnNext].forEach((b) => b.addEventListener('mousedown', (e) => e.preventDefault()));
 
+    // ---------- Navegação do carrossel ----------
     function goToStep(index, opts) {
-      const o = Object.assign({ focus: true, recenter: true }, opts);
+      const o = Object.assign({ focus: true }, opts);
       const next = Math.max(0, Math.min(index, totalSteps - 1));
       const target = steps[next];
-      const prevStep = currentStep;
       currentStep = next;
       maxReached = Math.max(maxReached, next);
 
-      // 1) gira o carrossel
       track.style.transform = `translateX(${-next * 100}%)`;
 
-      // 2) libera o novo slide e foca nele ANTES de travar o antigo (mantém o teclado aberto)
+      // libera o novo slide e foca nele ANTES de travar o antigo (mantém o teclado aberto)
       target.removeAttribute('inert');
       target.setAttribute('aria-hidden', 'false');
       if (o.focus) {
@@ -1723,7 +1818,6 @@
         if (control) control.focus({ preventScroll: true });
       }
 
-      // 3) estado visual/acessível dos demais slides
       steps.forEach((s, i) => {
         const active = i === next;
         s.classList.toggle('is-current', active);
@@ -1737,7 +1831,7 @@
       syncHeight();
       updateProgressiveForm();
       updateKeyboardState();
-      if (o.recenter && next !== prevStep) scheduleRecenter(false, 480);
+      setTimeout(nudgeIfHidden, 450); // espera a altura do card terminar de animar
     }
 
     function updateProgressiveForm() {
@@ -1765,7 +1859,6 @@
       btnNext.setAttribute('aria-disabled', String(!valid));
       btnNextLabel.textContent = isLast ? 'Finalizar pedido · R$ 39,90' : 'Próximo';
       btnNextIcon.style.display = isLast ? 'none' : '';
-      // evento de analytics original só dispara quando o pedido pode de fato ser finalizado
       if (isLast && valid) btnNext.setAttribute('data-track', 'whatsapp');
       else btnNext.removeAttribute('data-track');
     }
@@ -1816,12 +1909,13 @@
     // Nunca deixa o carrossel "escorregar" por scroll horizontal acidental
     viewport.addEventListener('scroll', () => { viewport.scrollLeft = 0; });
 
-    // Botões "Criar Música": rola até centralizar o card e já abre o teclado no campo atual
+    // Botões "Criar Música": centraliza o card e abre o teclado no campo atual
     function startForm(e) {
       e.preventDefault();
       const control = steps[currentStep].querySelector('input, select, textarea');
       if (control) control.focus({ preventScroll: true }); // síncrono: precisa estar no gesto do toque p/ abrir o teclado no iOS
-      centerForm(true);
+      else requestAlign();
+      alignToForm(); // centraliza já; quando o teclado abrir, alinha uma única vez acima dele
     }
     document.getElementById('hero-buy-btn').addEventListener('click', startForm);
     document.getElementById('nav-buy-btn').addEventListener('click', startForm);
@@ -1971,7 +2065,7 @@
       });
     });
 
-    goToStep(0, { focus: false, recenter: false });
+    goToStep(0, { focus: false });
     updateKeyboardState();
 
     // Rastreamento server-side (visit + cliques em botões)
