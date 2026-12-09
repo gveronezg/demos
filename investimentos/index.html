@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carteira de Investimentos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <style>
         html {
             scroll-behavior: smooth;
@@ -399,6 +399,35 @@
             border-color: #60a5fa;
             background: #0e1d35;
         }
+
+        .io-bar>div>div.flex-1 {
+            flex: 0 0 auto;
+            gap: 0.3rem;
+        }
+
+        .io-bar textarea {
+            width: 78px !important;
+        }
+
+        #import-msg {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            padding: 2px 8px;
+            background: #0d1424;
+            border: 1px solid #162035;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 40;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #080d18;
+        }
     </style>
 </head>
 
@@ -409,9 +438,9 @@
 
     <!-- ══════════════════════════════════════════════════════
      HEADER
-══════════════════════════════════════════════════════════ -->
+    ═══════════════════════════════════════════════════════ -->
     <header class="sticky top-0 z-30 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-3 justify-between">
+        <div class="max-w-7xl mx-auto px-3 py-2 flex flex-wrap lg:flex-nowrap items-center gap-3 justify-between">
             <div class="flex items-center gap-3">
                 <span class="text-xl">📈</span>
                 <div>
@@ -421,20 +450,54 @@
 
             </div>
 
-            <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
+            <div class="io-bar relative">
+                <div class="flex items-center gap-3">
+
+                    <!-- Entrada CSV Compacta (Textarea preserva quebras de linha \n) -->
+                    <div class="flex-1 flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">📥</span>
+                        <textarea id="csv-input" rows="1" title="Cole o CSV (separado por ;) aqui"
+                            class="input-field text-[0.68rem] font-mono py-1 h-7 resize-none whitespace-nowrap overflow-x-auto"
+                            style="width:110px"></textarea>
+                        <button class="btn-action btn-primary text-[0.68rem] py-1 px-2" onclick="importCSV()">
+                            Abrir
+                        </button>
+                        <button class="btn-action btn-danger text-[0.68rem] py-1 px-2" onclick="confirmClear()"
+                            title="Limpar todos os dados">
+                            🗑
+                        </button>
+                    </div>
+
+                    <!-- Saída CSV Compacta (Textarea preserva quebras de linha \n) -->
+                    <div class="flex-1 flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">📤</span>
+                        <textarea id="csv-output" rows="1" readonly title="CSV gerado"
+                            class="input-field text-[0.68rem] font-mono py-1 h-7 resize-none whitespace-nowrap overflow-x-auto text-slate-400"
+                            style="width:110px"></textarea>
+                        <button class="btn-action btn-muted text-[0.68rem] py-1 px-2" onclick="generateReport()">
+                            Gerar CSV
+                        </button>
+                        <button id="btn-copy" class="btn-action btn-success text-[0.68rem] py-1 px-2 hidden"
+                            onclick="copyReport()">
+                            Copiar
+                        </button>
+                    </div>
+
+
+                </div>
+
+                <span id="import-msg" class="text-xs hidden font-medium mt-1.5 block"></span>
+            </div>
+
+            <div class="flex items-center gap-3 flex-wrap lg:flex-nowrap whitespace-nowrap">
                 <div class="text-right">
                     <p class="text-[0.62rem] uppercase tracking-wider text-slate-400">Total Patrimonial</p>
-                    <p id="hdr-total" class="text-xl font-extrabold text-white">R$ 0,00</p>
+                    <p id="hdr-total" class="text-lg font-extrabold text-white">R$ 0,00</p>
                 </div>
 
                 <div class="text-right border-l border-slate-800 pl-3 sm:pl-5">
                     <p class="text-[0.62rem] uppercase tracking-wider text-blue-400">Carteira Estrutural</p>
                     <p id="hdr-base" class="text-lg font-bold text-blue-300">R$ 0,00</p>
-                </div>
-
-                <div class="text-right border-l border-slate-800 pl-3 sm:pl-5">
-                    <p class="text-[0.62rem] uppercase tracking-wider text-emerald-400">Total Bruto</p>
-                    <p id="hdr-bruto" class="text-base font-bold text-emerald-400">R$ 0,00</p>
                 </div>
 
                 <div class="text-right border-l border-slate-800 pl-3 sm:pl-5">
@@ -464,52 +527,6 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-4 space-y-4">
-
-        <!-- ══════════════════════════════════════════════════════
-       1 · ENTRADA E SAÍDA DE RELATÓRIO COMPACTAS (POUCO ESPAÇO)
-  ══════════════════════════════════════════════════════════ -->
-        <section class="card p-3">
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
-
-                <!-- Entrada CSV Compacta (Textarea preserva quebras de linha \n) -->
-                <div class="flex-1 flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">📥 Importar:</span>
-                    <textarea id="csv-input" rows="1" placeholder="Cole seu CSV (separado por ;) aqui..."
-                        class="input-field text-xs font-mono py-1.5 h-9 resize-none whitespace-nowrap overflow-x-auto"></textarea>
-                    <button class="btn-action btn-primary text-xs py-1.5 px-3" onclick="importCSV()">
-                        Abrir
-                    </button>
-                    <button class="btn-action btn-danger text-xs py-1.5 px-2.5" onclick="confirmClear()"
-                        title="Limpar todos os dados">
-                        🗑
-                    </button>
-                </div>
-
-
-                <!-- Divisor vertical no desktop -->
-                <div class="hidden lg:block w-[1px] h-6 bg-slate-800"></div>
-
-
-                <!-- Saída CSV Compacta (Textarea preserva quebras de linha \n) -->
-                <div class="flex-1 flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">📤 Exportar:</span>
-                    <textarea id="csv-output" rows="1" readonly
-                        placeholder="Clique em 'Gerar CSV' para obter o relatório..."
-                        class="input-field text-xs font-mono py-1.5 h-9 resize-none whitespace-nowrap overflow-x-auto text-slate-400"></textarea>
-                    <button class="btn-action btn-muted text-xs py-1.5 px-3" onclick="generateReport()">
-                        Gerar CSV
-                    </button>
-                    <button id="btn-copy" class="btn-action btn-success text-xs py-1.5 px-3 hidden"
-                        onclick="copyReport()">
-                        Copiar
-                    </button>
-                </div>
-
-
-            </div>
-
-            <span id="import-msg" class="text-xs hidden font-medium mt-1.5 block"></span>
-        </section>
 
         <!-- ══════════════════════════════════════════════════════
        2 · ALOCAÇÃO DINÂMICA COM DRILL-DOWN INTERATIVO POR CLIQUES
@@ -591,31 +608,101 @@
                 </div>
 
 
-                <!-- Tabela Aprofundada dos Ativos desse Poder/Local -->
-                <div class="overflow-x-auto rounded-lg border border-slate-800/80 max-h-56 overflow-y-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-[#0b1222] text-slate-400 text-[0.62rem] uppercase">
+
+
+            </div>
+
+
+            <!-- Lançamentos (tabela única, filtrada pelo card / SubPoder selecionado) -->
+            <div class="border border-slate-800/80 rounded-lg overflow-hidden mt-2">
+                <div class="px-4 py-2.5 flex items-center justify-between flex-wrap gap-2 border-b border-slate-800/80">
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-xs uppercase tracking-wider text-slate-200">📋 Lançamentos</span>
+                        <span id="tbl-count" class="text-xs text-slate-500"></span>
+                    </div>
+
+                    <input id="search-box" oninput="renderTable()" placeholder="🔍 Filtrar registros..."
+                        class="input-field" style="width:180px;font-size:0.75rem;padding:0.35rem 0.55rem" />
+                </div>
+
+
+                <div class="table-wrapper max-h-[32rem] overflow-y-auto">
+                    <table>
+                        <thead>
                             <tr>
-                                <th class="py-1.5 px-3">SubPoder</th>
-                                <th class="py-1.5 px-3">Local</th>
-                                <th class="py-1.5 px-3">CNPJ / ID</th>
-                                <th class="py-1.5 px-3">Nome do Ativo</th>
-                                <th class="py-1.5 px-3 text-right">Valor</th>
-                                <th class="py-1.5 px-3 text-right">Percentual</th>
-                                <th class="py-1.5 px-3">Data</th>
+                                <th onclick="sortBy('super')" class="cursor-pointer hover:text-blue-400">SuperPoder ↕
+                                </th>
+                                <th onclick="sortBy('sub')" class="cursor-pointer hover:text-blue-400">SubPoder ↕</th>
+                                <th>Local</th>
+                                <th>CNPJ/ID</th>
+                                <th onclick="sortBy('nome')" class="cursor-pointer hover:text-blue-400">Nome ↕</th>
+                                <th onclick="sortBy('valor')" class="cursor-pointer hover:text-blue-400 text-right">
+                                    Valor ↕
+                                </th>
+                                <th class="text-right">% Carteira</th>
+                                <th class="text-right">% Base 100%</th>
+                                <th>Data</th>
+                                <th class="text-center">Ações</th>
                             </tr>
                         </thead>
-                        <tbody id="drill-table-body"></tbody>
+                        <tbody id="tbl-body">
+                            <tr id="tbl-empty">
+                                <td colspan="10" style="text-align:center;color:#475569;padding:3rem 1rem">
+                                    Nenhum lançamento registrado.
+                                </td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
 
             </div>
-
         </section>
 
         <!-- ══════════════════════════════════════════════════════
        3 · REBALANCEAMENTO (N para N - visível quando toggle ON)
   ══════════════════════════════════════════════════════════ -->
+        <section id="principles" class="card p-4 space-y-3">
+            <div class="flex items-end justify-between flex-wrap gap-2 border-b border-slate-800/60 pb-2.5">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">🧭 Princípios SuperCarteira
+                    </h2>
+                    <p class="text-[0.68rem] text-slate-500">Simule um aporte e acompanhe proporções, concentração e
+                        prazos do método.</p>
+                </div>
+                <div class="flex gap-3 flex-wrap">
+                    <div><label class="form-label" for="p-custo">Custo mensal de vida (R$)</label>
+                        <input id="p-custo" class="input-field" style="width:160px" placeholder="ex: 8000"
+                            oninput="renderPrinciples();saveState()">
+                    </div>
+                    <div><label class="form-label" for="p-aporte">Simular novo aporte (R$)</label>
+                        <input id="p-aporte" class="input-field" style="width:160px" placeholder="ex: 50000"
+                            oninput="renderPrinciples()">
+                    </div>
+                </div>
+            </div>
+            <div id="p-seguranca"></div>
+            <div class="table-wrapper rounded-lg border border-slate-800/80">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pilar</th>
+                            <th class="text-right">Atual</th>
+                            <th class="text-right">% Base</th>
+                            <th class="text-right">Alvo</th>
+                            <th class="text-right">Alvo R$ (nova base)</th>
+                            <th class="text-right">Ajuste</th>
+                            <th class="text-right">Aporte sugerido</th>
+                        </tr>
+                    </thead>
+                    <tbody id="p-pilares"></tbody>
+                </table>
+            </div>
+            <div id="p-regras" class="grid sm:grid-cols-2 gap-1.5 text-xs"></div>
+            <p class="text-[0.65rem] text-slate-500">Prazos mínimos: Estabilidade 6 meses · Diversificação 3 anos ·
+                Valorização 5 anos · Previdência e Satélite 10 anos. Ferramenta educacional; não é recomendação
+                personalizada. Consulte um profissional certificado (CFP/CNPI).</p>
+        </section>
+
         <section id="rebalance-section" class="card p-4 space-y-4 hidden">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800/60 pb-2.5">
                 <div>
@@ -628,6 +715,8 @@
                     </p>
                 </div>
             </div>
+
+            <div id="reb-suggestion" class="bg-[#080d19] border border-blue-950/60 rounded-xl p-3 space-y-2"></div>
 
             <!-- Etapa 1: Lista de lançamentos para liquidar (N) -->
             <div>
@@ -664,7 +753,8 @@
                             2. Novos lançamentos a aplicar (Destinos):
                         </p>
                         <p class="text-[0.65rem] text-slate-500">
-                            Adicione quantas alocações desejar. Cada valor é calculado automaticamente sobre a nova base
+                            Adicione quantas alocações desejar. Cada percentual é sobre o total liquidado (soma = 100%),
+                            sem alterar o patrimônio
                             pós-liquidação.
                         </p>
                     </div>
@@ -683,7 +773,7 @@
                                 <th class="py-1.5 px-3">SuperPoder *</th>
                                 <th class="py-1.5 px-3">SubPoder *</th>
                                 <th class="py-1.5 px-3">Local *</th>
-                                <th class="py-1.5 px-3 text-right">% da Carteira Estrutural *</th>
+                                <th class="py-1.5 px-3 text-right">% do Valor Liquidado *</th>
                                 <th class="py-1.5 px-3 text-right">Valor Calculado</th>
                                 <th class="py-1.5 px-3 text-center w-12">Remover</th>
                             </tr>
@@ -823,50 +913,6 @@
 
         </section>
 
-        <!-- ══════════════════════════════════════════════════════
-       5 · TABELA DE LANÇAMENTOS E CONSOLIDAÇÃO
-  ══════════════════════════════════════════════════════════ -->
-        <section class="card">
-            <div class="px-4 py-2.5 flex items-center justify-between flex-wrap gap-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs uppercase tracking-wider text-slate-200">📋 Lançamentos</span>
-                    <span id="tbl-count" class="text-xs text-slate-500"></span>
-                </div>
-
-                <input id="search-box" oninput="renderTable()" placeholder="🔍 Filtrar registros..." class="input-field"
-                    style="width:180px;font-size:0.75rem;padding:0.35rem 0.55rem" />
-            </div>
-
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th onclick="sortBy('super')" class="cursor-pointer hover:text-blue-400">SuperPoder ↕</th>
-                            <th onclick="sortBy('sub')" class="cursor-pointer hover:text-blue-400">SubPoder ↕</th>
-                            <th>Local</th>
-                            <th>CNPJ/ID</th>
-                            <th onclick="sortBy('nome')" class="cursor-pointer hover:text-blue-400">Nome ↕</th>
-                            <th onclick="sortBy('valor')" class="cursor-pointer hover:text-blue-400 text-right">Valor ↕
-                            </th>
-                            <th class="text-right">% Carteira</th>
-                            <th class="text-right">% Base 100%</th>
-                            <th>Data</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbl-body">
-                        <tr id="tbl-empty">
-                            <td colspan="10" style="text-align:center;color:#475569;padding:3rem 1rem">
-                                Nenhum lançamento registrado.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
-
         <footer class="text-center text-[0.65rem] pb-4 text-slate-600">
             Aplicação 100% Client-Side · GitHub Pages Ready · Zero Cookies
         </footer>
@@ -896,9 +942,9 @@
         const SUBPODERES_MAP = {
             'CORRENTE': ['Caixa', 'Á Receber'],
             'SEGURANÇA': ['Taxa Zero', 'Euros'],
-            'ESTABILIDADE': ['Baunilha'],
-            'DIVERSIFICAÇÃO': ['Infraestrutura', 'Viés Global', 'Ex-Tesoureiros'],
-            'VALORIZAÇÃO': ['Viés Comprado', 'Qualidade', 'Perfil Global'],
+            'ESTABILIDADE': ['Baunilha', 'Pimentinha'],
+            'DIVERSIFICAÇÃO': ['Viés Macro', 'Ex-Tesoureiros', 'Viés Global', 'Pimentinha', 'Infraestrutura', 'Agro'],
+            'VALORIZAÇÃO': ['Qualidade', 'Fora do Radar', 'Perfil Global', 'Viés Comprado', 'Pimentinha'],
             'ANTIFRAGILIDADE': ['Dólar', 'Ouro'],
             'PREVIDÊNCIA': ['Tesouros'],
             'SATÉLITE': ['Cripto']
@@ -1179,6 +1225,9 @@
             renderAll();
             showMsg(`✓ ${imported} lançamentos importados com sucesso!${skipped ? ` (${skipped} ignorados por valor inválido)` : ''}`);
         }
+        /* ══════════════════════════════════════
+           CÁLCULO DE PERCENTUAIS ATUAIS
+        ═════════════════════════════ */
 
         function showMsg(txt, isErr = false) {
             const el = document.getElementById('import-msg');
@@ -1261,7 +1310,7 @@
             document.getElementById('btn-cancel-edit').classList.remove('hidden');
 
             validateForm();
-            document.querySelector('section:nth-of-type(3)').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('form-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
             renderTable();
         }
 
@@ -1275,16 +1324,20 @@
         }
 
         function deleteRecord(id) {
-            if (!confirm('Deseja realmente excluir este lançamento?')) return;
+            const _del = records.find(x => x.id === id);
+            if (!_del) return;
+            undoSnapshot = { records: [...records], nextId };
             records = records.filter(r => r.id !== id);
             if (editingId === id) cancelEdit();
+            showUndo('Lançamento excluído' + (_del.nome ? ': ' + escHtml(_del.nome) : ''));
             updateDataLists();
             renderAll();
         }
 
         function confirmClear() {
             if (!records.length) { alert('Não há registros para limpar.'); return; }
-            if (!confirm(`Tem certeza que deseja apagar todos os ${records.length} lançamentos?`)) return;
+            undoSnapshot = { records: [...records], nextId };
+            setTimeout(() => showUndo('Todos os lançamentos foram apagados'), 0);
             records = [];
             nextId = 1;
             activePowerFilter = null;
@@ -1422,10 +1475,12 @@
             activeSubPowerFilter = null;
             activeLocalDrill = null;
             document.getElementById('drill-panel').classList.add('hidden');
+            renderTable();
             renderCards();
         }
 
         function renderDrillPanel() {
+            renderTable();
             const panel = document.getElementById('drill-panel');
             if (!activePowerFilter && !activeLocalDrill) {
                 panel.classList.add('hidden');
@@ -1441,7 +1496,7 @@
             const badgeAlvo = document.getElementById('drill-badge-alvo');
             const chipsTitle = document.getElementById('drill-chips-title');
             const subChipsContainer = document.getElementById('drill-subpowers');
-            const drillTbody = document.getElementById('drill-table-body');
+            const drillTbody = document.createElement('tbody'); // a tabela de ativos agora é a de Lançamentos
             subChipsContainer.innerHTML = '';
             drillTbody.innerHTML = '';
 
@@ -1520,6 +1575,7 @@
                             <td class="py-1.5 px-3 text-right font-semibold ${r.valor < 0 ? 'neg' : 'pos'}">${fmtBRL(r.valor)}</td>
                             <td class="py-1.5 px-3 text-right text-slate-400">${fmtPct(pctPoderLinha)}</td>
                             <td class="py-1.5 px-3 text-slate-400">${escHtml(r.data)}</td>
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">${actionButtons(r.id)}</td>
                         `;
                         drillTbody.appendChild(tr);
                     }
@@ -1588,11 +1644,17 @@
                             <td class="py-1.5 px-3 text-right font-semibold ${r.valor < 0 ? 'neg' : 'pos'}">${fmtBRL(r.valor)}</td>
                             <td class="py-1.5 px-3 text-right text-slate-400">${fmtPct(pctLinha)}</td>
                             <td class="py-1.5 px-3 text-slate-400">${escHtml(r.data)}</td>
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">${actionButtons(r.id)}</td>
                         `;
                         drillTbody.appendChild(tr);
                     }
                 }
             }
+        }
+
+        /* Botões de ação por registro (usados na tabela de Lançamentos e no drill-down) */
+        function actionButtons(id) {
+            return `<button onclick="editRecord(${id})" title="Editar" class="text-blue-400 hover:text-blue-300 font-semibold mr-2">✏️</button><button onclick="deleteRecord(${id})" title="Excluir" class="text-red-400 hover:text-red-300 font-semibold">🗑</button>`;
         }
 
         function getLocalColorClass(loc) {
@@ -1610,10 +1672,11 @@
             const { total, bruto, baseEstrategica } = calcTotals();
             document.getElementById('hdr-total').textContent = fmtBRL(total);
             document.getElementById('hdr-base').textContent = fmtBRL(baseEstrategica);
-            document.getElementById('hdr-bruto').textContent = fmtBRL(bruto);
             document.getElementById('hdr-count').textContent = records.length;
 
             renderLocalFilterBar(total);
+            renderPrinciples();
+            saveState();
             renderCards(total, baseEstrategica);
             renderTable(total, baseEstrategica);
             if (activePowerFilter || activeLocalDrill) renderDrillPanel();
@@ -1795,10 +1858,14 @@
                 sorted = sorted.filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(filter)));
             }
 
+            if (activePowerFilter) sorted = sorted.filter(r => r.super === activePowerFilter);
+            if (activeLocalDrill) sorted = sorted.filter(r => r.local === activeLocalDrill);
+            if (activeSubPowerFilter) sorted = sorted.filter(r => activePowerFilter ? r.sub === activeSubPowerFilter : r.super === activeSubPowerFilter);
+
             tbody.querySelectorAll('tr.data-row').forEach(el => el.remove());
             empty.style.display = sorted.length ? 'none' : '';
 
-            const filterSuffix = activeLocalFilter ? ` · Local: ${activeLocalFilter}` : '';
+            const filterSuffix = (activeLocalFilter ? ` · Local: ${activeLocalFilter}` : '') + (activePowerFilter ? ` · ${activePowerFilter}${activeSubPowerFilter ? ' › ' + activeSubPowerFilter : ''}` : '') + (activeLocalDrill ? ` · Custódia: ${activeLocalDrill}${activeSubPowerFilter ? ' › ' + activeSubPowerFilter : ''}` : '');
             document.getElementById('tbl-count').textContent = records.length
                 ? `(${sorted.length} de ${records.length}${filterSuffix})`
                 : '';
@@ -1821,8 +1888,8 @@
       <td class="text-right text-blue-300/80 whitespace-nowrap font-medium">${fmtPct(pctBase)}</td>
       <td class="text-slate-400 whitespace-nowrap">${escHtml(r.data)}</td>
       <td class="text-center whitespace-nowrap">
-        <button onclick="editRecord(${r.id})" title="Editar" class="text-blue-400 hover:text-blue-300 font-semibold mr-2">✏️</button>
-        <button onclick="deleteRecord(${r.id})" title="Excluir" class="text-red-400 hover:text-red-300 font-semibold">🗑</button>
+        ${actionButtons(r.id)}
+        
       </td>
     `;
                 tbody.appendChild(tr);
@@ -1882,13 +1949,336 @@
             t.textContent = msg;
             t.classList.add('show');
             clearTimeout(_toastT);
-            _toastT = setTimeout(() => t.classList.remove('show'), 2200);
+            _toastT = setTimeout(() => t.classList.remove('show'), Math.max(2200, String(msg).length * 55));
         }
 
         /* ═══════════════════════════════════════
            REBALANCEAMENTO (N PARA N)
         ═══════════════════════════════════════ */
         let rebTargetRowId = 1;
+
+        /* Sugestão de rebalanceamento ajustada às regras do Método SuperCarteira */
+        const SUB_IDEAL_BASE = {
+            'DIVERSIFICAÇÃO': { 'Viés Macro': 0.21, 'Ex-Tesoureiros': 0.28, 'Viés Global': 0.20, 'Pimentinha': 0.08, 'Infraestrutura': 0.14, 'Agro': 0.09 },
+            'VALORIZAÇÃO': { 'Viés Comprado': 0.30, 'Qualidade': 0.26, 'Perfil Global': 0.26, 'Fora do Radar': 0.09, 'Pimentinha': 0.09 },
+            'ANTIFRAGILIDADE': { 'Dólar': 2 / 3, 'Ouro': 1 / 3 }
+        };
+
+        function getSubIdealDinamico(totalPatrimonial) {
+            const pesos = JSON.parse(JSON.stringify(SUB_IDEAL_BASE));
+            // Estabilidade 70/30 só para investidor qualificado (> R$ 1 mi); senão 100% Baunilha
+            pesos['ESTABILIDADE'] = totalPatrimonial >= 1000000
+                ? { 'Baunilha': 0.70, 'Pimentinha': 0.30 }
+                : { 'Baunilha': 1.00 };
+            return pesos;
+        }
+
+        /* Distribui 'total' entre subpoderes conforme pesos, respeitando tetos em R$ (o excesso vai para os demais) */
+        function distribuirComTetos(pesos, total, tetos) {
+            const res = {};
+            let livres = Object.keys(pesos).filter(k => pesos[k] > 0);
+            livres.forEach(k => res[k] = 0);
+            let restante = total;
+            for (let it = 0; it < 30 && restante > 0.005 && livres.length; it++) {
+                const soma = livres.reduce((a, k) => a + pesos[k], 0);
+                const estourados = livres.filter(k => {
+                    const teto = tetos[k] === undefined ? Infinity : tetos[k];
+                    return res[k] + restante * pesos[k] / soma > teto;
+                });
+                if (!estourados.length) {
+                    livres.forEach(k => res[k] += restante * pesos[k] / soma);
+                    restante = 0;
+                    break;
+                }
+                for (const k of estourados) {
+                    const falta = Math.max(0, tetos[k] - res[k]);
+                    res[k] += falta; restante -= falta;
+                }
+                livres = livres.filter(k => !estourados.includes(k));
+            }
+            return res;
+        }
+
+        function computeFunding() {
+            const cor = records.filter(r => r.super === 'CORRENTE');
+            const corSum = cor.reduce((a, r) => a + r.valor, 0);
+            const custo = parseNum(document.getElementById('p-custo').value) || 0;
+            const seg = records.filter(r => r.super === 'SEGURANÇA');
+            const segSum = seg.reduce((a, r) => a + r.valor, 0);
+
+            // Liquida sempre Euros da Segurança (fora do padrão Tesouro Selic)
+            const euros = seg.filter(r => r.sub === 'Euros');
+            const eurosSum = euros.reduce((a, r) => a + r.valor, 0);
+
+            const segTaxaZeroSum = segSum - eurosSum;
+            const segKeep = custo > 0 ? 6 * custo : Math.min(segTaxaZeroSum, 100000);
+            const segFree = Math.max(0, segTaxaZeroSum - segKeep);
+
+            let rem = segFree;
+            const segPick = [...euros];
+            [...seg].filter(r => r.sub !== 'Euros').sort((a, b) => b.valor - a.valor).forEach(r => {
+                if (r.valor > 0 && r.valor <= rem + 0.005) {
+                    segPick.push(r);
+                    rem -= r.valor;
+                }
+            });
+
+            return {
+                cor, corSum, custo, segSum, segKeep,
+                segFree: segFree + eurosSum,
+                segPick, segPartial: rem,
+                total: corSum + segFree + eurosSum,
+                ids: [...cor.map(r => r.id), ...segPick.map(r => r.id)]
+            };
+        }
+
+        function computeRebSuggestion() {
+            const { total, baseEstrategica: base0 } = calcTotals();
+            const fund = computeFunding();
+            const satAtual = records.filter(r => r.super === 'SATÉLITE').reduce((a, r) => a + r.valor, 0);
+
+            // Satélite é "por fora": Núcleo + 3% do Núcleo = recursos disponíveis (Satélite é calculado por último)
+            const disponivel = base0 + fund.total + satAtual;
+            const base = disponivel / 1.03;
+            const buy = [], sell = [];
+            if (base <= 0) return { base, buy, sell, satAlvo: 0 };
+
+            const T = total, EPS = 0.9999;
+            const cap10 = 0.10 * T * EPS, cap3 = 0.03 * T * EPS, cap5 = 0.05 * T * EPS;
+            const pesos = getSubIdealDinamico(T);
+            const pv = p => ALVOS_MAP[p] / 100 * base;
+            const tol = 0.0005 * base;
+
+            // Pimentinha é um único fundo (teto 3% do patrimônio) dividido igualmente entre os pilares que a usam
+            const pimIdeal = ['ESTABILIDADE', 'DIVERSIFICAÇÃO', 'VALORIZAÇÃO']
+                .filter(p => pesos[p] && pesos[p]['Pimentinha'])
+                .map(p => ({ p, v: pesos[p]['Pimentinha'] * pv(p) }))
+                .sort((a, b) => a.v - b.v);
+            const pimCap = {};
+            let restoPim = cap3;
+            pimIdeal.forEach((x, i) => {
+                const a = Math.min(x.v, restoPim / (pimIdeal.length - i));
+                pimCap[x.p] = a; restoPim -= a;
+            });
+
+            for (const p of CATEGORIAS_BASE_ESTRATEGICA) {
+                const tetos = {};
+                if (pimCap[p] !== undefined) tetos['Pimentinha'] = pimCap[p];
+                if (p === 'DIVERSIFICAÇÃO') { tetos['Agro'] = cap3; tetos['Infraestrutura'] = cap5; }
+                let alvoSub;
+                if (p === 'VALORIZAÇÃO') {
+                    // Viés Comprado é fixo em 30% do pilar; o excesso de tetos (ex.: Pimentinha) só redistribui entre os demais
+                    const fixo = pesos[p]['Viés Comprado'] * pv(p);
+                    const demais = Object.assign({}, pesos[p]); delete demais['Viés Comprado'];
+                    alvoSub = distribuirComTetos(demais, pv(p) - fixo, tetos);
+                    alvoSub['Viés Comprado'] = fixo;
+                } else {
+                    alvoSub = distribuirComTetos(pesos[p], pv(p), tetos);
+                }
+
+                for (const [s, target] of Object.entries(alvoSub)) {
+                    const recs = records.filter(r => r.super === p && r.sub === s && r.valor > 0);
+                    const funds = {};
+                    recs.forEach(r => { const k = r.cnpj || r.nome; funds[k] = (funds[k] || 0) + r.valor; });
+                    const E = Object.keys(funds).length;
+                    const cur = records.filter(r => r.super === p && r.sub === s).reduce((a, r) => a + r.valor, 0);
+                    // fundos acima de 10% do patrimônio: o excedente migra para outro fundo ("Recomendação")
+                    const excesso = s === 'Pimentinha' ? 0 : Object.values(funds).reduce((a, v) => a + Math.max(0, v - cap10), 0);
+
+                    const d = target - cur;
+                    let venda = Math.max(excesso > tol ? excesso : 0, d < -tol ? -d : 0);
+                    const compra = d + venda;
+                    if (venda > tol) sell.push({ p, s, v: venda }); else venda = 0;
+                    const compraEf = venda > 0 ? compra : d;
+                    if (compraEf <= tol) continue;
+
+                    const kTotal = Math.max(E, Math.ceil(target / cap10 - 1e-9));
+                    let n = kTotal - E;
+                    if (excesso > tol) n = Math.max(n, 1);
+                    if (E === 0) n = Math.max(n, 1);
+                    const parts = [];
+                    if (n <= 0) parts.push({ v: compraEf, suf: '' });
+                    else for (let i = 0; i < n; i++) {
+                        const multi = (E + n) > 1;
+                        parts.push({ v: compraEf / n, suf: multi ? `Recomendação ${String.fromCharCode(65 + E + i)}` : '' });
+                    }
+                    buy.push({ p, s, v: compraEf, parts });
+                }
+            }
+
+            sell.sort((a, b) => b.v - a.v);
+            buy.sort((a, b) => b.v - a.v);
+
+            // Último passo: Satélite = 3% do Núcleo, calculado depois de todo o balanceamento
+            const satAlvo = 0.03 * base;
+            const satDiff = Math.max(0, satAlvo - satAtual);
+            if (satDiff > tol) buy.push({ p: 'SATÉLITE', s: 'Cripto', v: satDiff, parts: [{ v: satDiff, suf: '' }] });
+            return { base, buy, sell, satAlvo };
+        }
+
+        function renderRebalanceSuggestion() {
+            const el = document.getElementById('reb-suggestion');
+            const { base, buy, sell, satAlvo } = computeRebSuggestion();
+            if (base <= 0) { el.innerHTML = '<p class="text-xs text-slate-500">Sem base estrutural (Estabilidade, Diversificação, Valorização, Antifragilidade) para sugerir.</p>'; return; }
+            const tS = sell.reduce((a, x) => a + x.v, 0), tB = buy.reduce((a, x) => a + x.v, 0);
+            const sellHtml = sell.map(x => {
+                const cands = records.filter(r => r.super === x.p && r.sub === x.s && r.valor > 0).sort((a, b) => b.valor - a.valor).slice(0, 3)
+                    .map(r => `${escHtml(r.nome || r.cnpj)} (${fmtBRL(r.valor)})`).join(', ');
+                return `<div class="py-1 border-b border-slate-800/50"><b class="text-amber-300">${fmtBRL(x.v)}</b> <span class="text-slate-300">${escHtml(x.p)} › ${escHtml(x.s)}</span>${cands ? `<div class="text-[0.65rem] text-slate-500">Candidatos: ${cands}</div>` : ''}</div>`;
+            }).join('') || '<div class="text-slate-500">Nada a liquidar.</div>';
+            const buyHtml = buy.map(x => `<div class="py-1 border-b border-slate-800/50"><b class="text-emerald-400">${fmtBRL(x.v)}</b> <span class="text-slate-300">${escHtml(x.p)} › ${escHtml(x.s)}</span> <span class="text-[0.65rem] text-slate-500">(${fmtPct(x.v / base * 100)} da base)</span></div>`).join('') || '<div class="text-slate-500">Nada a aportar.</div>';
+            const fund = computeFunding();
+            const net = tB - tS - fund.total;
+            const segLine = fund.custo > 0
+                ? `${fmtBRL(fund.segSum)} − reserva ${fmtBRL(fund.segKeep)} (6 × custo) = <b>${fmtBRL(fund.segFree)}</b> liberável${fund.segFree > 0 ? ' · lançamentos: ' + (fund.segPick.map(r => escHtml(r.nome || r.cnpj) + ' (' + fmtBRL(r.valor) + ')').join(', ') || '—') + (fund.segPartial > 0.01 ? ` · resgate parcial manual de ${fmtBRL(fund.segPartial)} (lançamento negativo)` : '') : ''}`
+                : 'informe o custo mensal no painel de Princípios para preservar a reserva (nada de Segurança será liquidado antes disso).';
+            const flow = `<div class="text-xs space-y-1 border border-slate-800 rounded-lg p-2"><p><b class="text-sky-300">1º Corrente:</b> ${fmtBRL(fund.corSum)} liquidados integralmente (${fund.cor.length} lançamento(s)).</p><p><b class="text-sky-300">2º Segurança:</b> ${segLine}</p><p class="text-slate-400">Recursos liberados para investir: <b class="text-emerald-400">${fmtBRL(fund.total)}</b>. Só o que não for coberto por eles exige liquidar excesso dos pilares (lista abaixo).</p></div>`;
+            el.innerHTML = `
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <p class="text-[0.65rem] font-semibold text-slate-400 uppercase tracking-wider">💡 Sugestão para aproximar a carteira dos alvos (Base: ${fmtBRL(base)})</p>
+                    <button type="button" class="btn-action btn-muted text-xs py-1 px-2.5 border border-blue-500/30 text-blue-300" onclick="fillRebalanceFromSuggestion()">⚡ Preencher destinos com a sugestão</button>
+                </div>
+                ${flow}
+                <p class="text-xs text-slate-400">🛰 <b class="text-sky-300">Último passo · Satélite:</b> 3% × Núcleo (${fmtBRL(base)}) = <b class="text-emerald-400">${fmtBRL(satAlvo)}</b> sugeridos (por fora do Núcleo).</p>
+                <div class="grid md:grid-cols-2 gap-3 text-xs">
+                    <div><p class="text-amber-300 font-semibold mb-1">Liquidar (excesso) · ${fmtBRL(tS)}</p>${sellHtml}</div>
+                    <div><p class="text-emerald-400 font-semibold mb-1">Aportar (falta) · ${fmtBRL(tB)}</p>${buyHtml}</div>
+                </div>
+                <p class="text-[0.65rem] text-slate-500">${net > 1 ? `Faltam ${fmtBRL(net)} de recursos novos para fechar todos os alvos.` : net < -1 ? `Sobram ${fmtBRL(-net)} da liquidação (podem ir para Segurança, Corrente ou novo aporte).` : 'Liquidações e aportes se compensam.'} Proporções seguem o método (Baunilha/Pimentinha 70/30 só acima de R$ 1 mi, Dólar/Ouro 5/2,5, Viés Comprado 30%); tetos de 10% por fundo, Pimentinha 3%, Agro 3% e Infra 5% do patrimônio total são respeitados, e fundos acima do teto são divididos em \"Recomendação A/B\". Marque abaixo os lançamentos a liquidar.</p>`;
+        }
+
+        function fillRebalanceFromSuggestion() {
+            const s = computeRebSuggestion();
+            const fund = computeFunding();
+            document.querySelectorAll('.liquidate-check').forEach(c => { c.checked = fund.ids.includes(parseInt(c.dataset.id)); });
+            updateLiquidationTotal();
+            document.getElementById('rebalance-targets-body').innerHTML = '';
+            const tB = s.buy.reduce((a, x) => a + x.v, 0);
+            const linhas = s.buy.flatMap(b => b.parts.map(pt => ({ p: b.p, s: b.s, v: pt.v, suf: pt.suf })));
+            let acc = 0;
+            for (const [i, b] of linhas.entries()) {
+                addRebalanceTargetRow();
+                const tr = document.querySelector('#rebalance-targets-body tr:last-child');
+                tr.querySelector('.reb-target-super').value = b.p;
+                onTargetSuperChange(tr.id.replace('reb-row-', ''));
+                tr.querySelector('.reb-target-sub').value = b.s;
+                tr.dataset.sufixo = b.suf || '';
+                const pct = i === linhas.length - 1 ? +(100 - acc).toFixed(6) : +(b.v / tB * 100).toFixed(6);
+                acc += pct;
+                tr.querySelector('.reb-target-pct').value = pct;
+            }
+            if (!s.buy.length) addRebalanceTargetRow();
+            updateRebalanceSummary();
+            showToast('✓ Destinos preenchidos. Escolha o Local e marque o que liquidar.');
+        }
+
+        /* Janelas confirm/alert podem ser bloqueadas na prévia: exclusão usa "Desfazer" e alertas viram aviso na tela */
+        window.alert = m => showToast('⚠ ' + m);
+        let undoSnapshot = null, undoTimer;
+        function showUndo(msg) {
+            let el = document.getElementById('undo-bar');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'undo-bar';
+                el.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:.5rem .9rem;border-radius:8px;font-size:.82rem;z-index:9999;display:flex;gap:.8rem;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)';
+                document.body.appendChild(el);
+            }
+            el.innerHTML = `<span>${msg}</span><button onclick="undoLast()" style="color:#60a5fa;font-weight:700">Desfazer</button>`;
+            el.style.display = 'flex';
+            clearTimeout(undoTimer);
+            undoTimer = setTimeout(() => { el.style.display = 'none'; }, 8000);
+        }
+        function undoLast() {
+            if (!undoSnapshot) return;
+            records = undoSnapshot.records;
+            nextId = Math.max(nextId, undoSnapshot.nextId);
+            undoSnapshot = null;
+            document.getElementById('undo-bar').style.display = 'none';
+            updateDataLists();
+            renderAll();
+        }
+
+        /* Persistência local */
+        function saveState() {
+            try { localStorage.setItem('supercarteira', JSON.stringify({ records, nextId, custo: document.getElementById('p-custo').value })); } catch (e) { }
+        }
+        function loadState() {
+            try {
+                const s = JSON.parse(localStorage.getItem('supercarteira') || 'null');
+                if (!s) return;
+                records = s.records || []; nextId = s.nextId || 1;
+                document.getElementById('p-custo').value = s.custo || '';
+            } catch (e) { }
+        }
+        loadState();
+
+        /* Painel de Princípios */
+        function renderPrinciples() {
+            const custo = parseNum(document.getElementById('p-custo').value) || 0;
+            const aporte = parseNum(document.getElementById('p-aporte').value) || 0;
+            const sum = f => records.filter(f).reduce((s, r) => s + r.valor, 0);
+            const { total, baseEstrategica: base } = calcTotals();
+
+            const segAlvo = 6 * custo, segAtual = sum(r => r.super === 'SEGURANÇA');
+            document.getElementById('p-seguranca').innerHTML = custo > 0
+                ? `<div class="text-xs ${segAtual >= segAlvo ? 'text-emerald-400' : 'text-amber-300'}">🛡 Segurança: ${fmtBRL(segAtual)} de ${fmtBRL(segAlvo)} (6 × custo mensal) — ${segAtual >= segAlvo ? 'meta atingida' : 'faltam ' + fmtBRL(segAlvo - segAtual)}. Fica fora dos percentuais dos pilares.</div>`
+                : '<div class="text-xs text-slate-500">Informe o custo mensal para calcular a Segurança (6 × custo).</div>';
+
+            const newBase = base + aporte;
+            const gaps = CATEGORIAS_BASE_ESTRATEGICA.map(p => {
+                const cur = sum(r => r.super === p), alvoV = ALVOS_MAP[p] / 100 * newBase;
+                return { p, cur, alvoV, gap: alvoV - cur };
+            });
+            const posTotal = gaps.reduce((s, g) => s + Math.max(0, g.gap), 0);
+            document.getElementById('p-pilares').innerHTML = gaps.map(g => {
+                const pa = base > 0 ? g.cur / base * 100 : 0;
+                const sug = aporte > 0 && posTotal > 0 ? Math.max(0, g.gap) / posTotal * aporte : 0;
+                const tol = 0.01 * newBase;
+                const cls = g.gap > tol ? 'text-amber-300' : g.gap < -tol ? 'text-red-300' : 'text-emerald-300';
+                return `<tr><td class="font-semibold">${g.p}</td><td class="text-right">${fmtBRL(g.cur)}</td><td class="text-right">${fmtPct(pa)}</td><td class="text-right">${fmtPct(ALVOS_MAP[g.p])}</td><td class="text-right">${fmtBRL(g.alvoV)}</td><td class="text-right ${cls}">${g.gap >= 0 ? 'falta ' : 'excesso '}${fmtBRL(Math.abs(g.gap))}</td><td class="text-right text-emerald-400 font-semibold">${sug > 0 ? fmtBRL(sug) : '—'}</td></tr>`;
+            }).join('');
+
+            const R = [];
+            const chk = (ok, t) => R.push(`<div class="${ok ? 'text-emerald-400' : 'text-amber-300'}">${ok ? '✅' : '⚠️'} ${t}</div>`);
+            const share = (p, s) => { const t = sum(r => r.super === p); return t > 0 ? sum(r => r.super === p && r.sub === s) / t * 100 : null; };
+            const qualif = total >= 1000000;
+            const bau = share('ESTABILIDADE', 'Baunilha');
+            if (bau !== null) {
+                const pimE = share('ESTABILIDADE', 'Pimentinha') || 0;
+                chk(qualif ? Math.abs(bau - 70) <= 5 : true,
+                    qualif ? `Estabilidade: Baunilha ${fmtPct(bau)} / Pimentinha ${fmtPct(pimE)} (alvo 70/30, patrimônio acima de R$ 1 mi)`
+                        : `Estabilidade: Baunilha ${fmtPct(bau)} / Pimentinha ${fmtPct(pimE)} (divisão 70/30 só acima de R$ 1 mi; patrimônio ${fmtBRL(total)})`);
+            }
+            const dol = share('ANTIFRAGILIDADE', 'Dólar');
+            if (dol !== null) chk(Math.abs(dol - 66.67) <= 2, `Antifragilidade: Dólar ${fmtPct(dol)} / Ouro ${fmtPct(share('ANTIFRAGILIDADE', 'Ouro'))} (alvo 5% e 2,5% da base)`);
+            const vc = share('VALORIZAÇÃO', 'Viés Comprado');
+            if (vc !== null) chk(Math.abs(vc - 30) <= 0.05, `Valorização: Viés Comprado ${fmtPct(vc)} do pilar (reserva de 30%)`);
+            for (const p of ['DIVERSIFICAÇÃO', 'VALORIZAÇÃO']) {
+                const n = new Set(records.filter(r => r.super === p && r.valor > 0).map(r => r.sub)).size;
+                if (n > 0) chk(n >= 3, `${p}: ${n} estilo(s) diferente(s) (mínimo 3)`);
+            }
+
+            const funds = {};
+            records.forEach(r => {
+                if (['SEGURANÇA', 'CORRENTE'].includes(r.super)) return;
+                const k = r.cnpj || r.nome;
+                funds[k] = funds[k] || { v: 0, n: r.nome, pim: false };
+                funds[k].v += r.valor;
+                if (r.sub === 'Pimentinha') funds[k].pim = true;
+            });
+            const F = Object.values(funds), pc = v => total > 0 ? v / total * 100 : 0;
+            const big = F.filter(f => pc(f.v) > 10);
+            if (F.length) chk(!big.length, big.length ? `Acima de 10% do patrimônio total (tolerado só na fase inicial): ${big.map(f => escHtml(f.n) + ' ' + fmtPct(pc(f.v))).join(', ')}` : 'Nenhum fundo acima de 10% do patrimônio');
+            const bp = F.filter(f => f.pim && pc(f.v) > 3);
+            if (F.some(f => f.pim)) chk(!bp.length, bp.length ? `Pimentinha acima de 3%: ${bp.map(f => escHtml(f.n) + ' ' + fmtPct(pc(f.v))).join(', ')}` : 'Fundos Pimentinha dentro de 3%');
+            const infra = sum(r => r.sub === 'Infraestrutura'), agro = sum(r => r.sub === 'Agro');
+            if (infra > 0) chk(pc(infra) <= 5, `Infraestrutura: ${fmtPct(pc(infra))} do patrimônio (máx. 5%)`);
+            if (agro > 0) chk(pc(agro) <= 3, `Agro: ${fmtPct(pc(agro))} do patrimônio (máx. 3% no início)`);
+            const sat = sum(r => r.super === 'SATÉLITE');
+            if (sat > 0) chk(base > 0 && sat / base * 100 <= 3.0001, `Satélite: ${fmtPct(base > 0 ? sat / base * 100 : 0)} do Núcleo (máx. 3%, por fora)`);
+
+            document.getElementById('p-regras').innerHTML = R.length ? R.join('') : '<div class="text-slate-500">Adicione lançamentos para verificar as regras.</div>';
+        }
 
         function toggleRebalance(el) {
             const section = document.getElementById('rebalance-section');
@@ -1908,6 +2298,7 @@
         }
 
         function renderRebalanceList() {
+            renderRebalanceSuggestion();
             const tbody = document.getElementById('rebalance-list-body');
             tbody.innerHTML = '';
 
@@ -1989,14 +2380,14 @@
                 </td>
                 <td class="py-1.5 px-2">
                     <select class="input-field py-1 text-xs reb-target-local" onchange="updateRebalanceSummary()">
+                        <option value="Digital">Digital</option>
                         <option value="XP">XP</option>
                         <option value="BTG">BTG</option>
-                        <option value="Digital">Digital</option>
                     </select>
                 </td>
                 <td class="py-1.5 px-2 text-right">
                     <div class="flex items-center justify-end gap-1">
-                        <input type="number" min="0" max="100" step="0.01" class="input-field py-1 text-xs text-right reb-target-pct w-20" placeholder="0.00" oninput="updateRebalanceSummary()">
+                        <input type="number" min="0" max="100" step="any" class="input-field py-1 text-xs text-right reb-target-pct w-20" placeholder="0.00" oninput="updateRebalanceSummary()">
                         <span class="text-xs text-slate-400">%</span>
                     </div>
                 </td>
@@ -2052,11 +2443,14 @@
             // Base estratégica atual
             const { baseEstrategica: currentBase } = calcTotals();
             // Nova base após liquidação somada
-            const newBase = currentBase + liquidatedSum;
+            const liqIds = getLiquidatedData().ids;
+            const pillLiq = records.filter(r => liqIds.includes(r.id) && CATEGORIAS_BASE_ESTRATEGICA.includes(r.super)).reduce((s, r) => s + r.valor, 0);
+            const newBase = currentBase - pillLiq + liquidatedSum;
 
             const targetRows = document.querySelectorAll('#rebalance-targets-body tr.target-row');
             let totalAllocated = 0;
             let validTargetsCount = 0;
+            let totalPct = 0;
 
             targetRows.forEach(tr => {
                 const superSel = tr.querySelector('.reb-target-super');
@@ -2067,10 +2461,11 @@
                 const pctVal = pctInput ? parseFloat(pctInput.value) : NaN;
 
                 if (superVal && !isNaN(pctVal) && pctVal > 0) {
-                    const rowVal = (pctVal / 100) * newBase;
+                    const rowVal = (pctVal / 100) * liquidatedSum;
                     calcValEl.textContent = fmtBRL(rowVal);
                     totalAllocated += rowVal;
                     validTargetsCount++;
+                    totalPct += pctVal;
                 } else {
                     calcValEl.textContent = 'R$ 0,00';
                 }
@@ -2081,7 +2476,7 @@
                 <div class="flex items-center gap-4 flex-wrap">
                     <span>Base 100% Atual: <b>${fmtBRL(currentBase)}</b></span>
                     <span>+ Liquidado: <b class="text-amber-400">${fmtBRL(liquidatedSum)}</b> (${liquidatedCount} itens)</span>
-                    <span class="text-blue-300 font-bold border-l border-slate-700 pl-3">Nova Base 100%: ${fmtBRL(newBase)}</span>
+                    <span class="text-blue-300 font-bold border-l border-slate-700 pl-3">Soma dos destinos: <b class="${Math.abs(totalPct - 100) < 0.01 ? 'text-emerald-400' : 'text-amber-400'}">${fmtPct(totalPct)}</b> do liquidado (deve ser 100%)</span>
                 </div>
                 <div class="flex items-center gap-4 flex-wrap pt-1 text-[0.72rem]">
                     <span>Total a aportar nos ${validTargetsCount} novo(s) destino(s): <b class="text-emerald-400 font-extrabold text-sm">${fmtBRL(totalAllocated)}</b></span>
@@ -2113,13 +2508,18 @@
                     return;
                 }
 
-                newTargets.push({ superVal, subVal, localVal, pctVal });
+                newTargets.push({ superVal, subVal, localVal, pctVal, sufixo: tr.dataset.sufixo || '' });
             }
 
             if (!liquidateIds.length && !newTargets.length) {
                 alert('Selecione pelo menos um lançamento para liquidar ou configure pelo menos um novo destino.');
                 return;
             }
+
+            if (liquidateIds.length && !newTargets.length) { alert('Defina os destinos para reinvestir o valor liquidado.'); return; }
+            if (newTargets.length && liquidatedSum <= 0) { alert('Selecione lançamentos para liquidar: os destinos são distribuídos a partir do valor liquidado.'); return; }
+            const somaPct = newTargets.reduce((s, t) => s + t.pctVal, 0);
+            if (newTargets.length && Math.abs(somaPct - 100) > 0.01) { alert(`A soma dos percentuais dos destinos deve ser 100% (atual: ${fmtPct(somaPct)}).`); return; }
 
             // 1. Remover lançamentos liquidados
             if (liquidateIds.length > 0) {
@@ -2134,7 +2534,10 @@
             // 3. Adicionar cada um dos N novos lançamentos
             let totalInvestido = 0;
             for (const t of newTargets) {
-                const valorCalculado = Math.round(((t.pctVal / 100) * newBase) * 100) / 100;
+                const isLast = t === newTargets[newTargets.length - 1];
+                const valorCalculado = isLast
+                    ? Math.round((liquidatedSum - totalInvestido) * 100) / 100
+                    : Math.round(((t.pctVal / 100) * liquidatedSum) * 100) / 100;
                 const alvoVal = ALVOS_MAP[t.superVal] !== undefined ? ALVOS_MAP[t.superVal] : null;
 
                 records.push({
@@ -2143,7 +2546,7 @@
                     sub: t.subVal,
                     local: t.localVal,
                     cnpj: '',
-                    nome: `Rebalanceamento ${t.subVal}`,
+                    nome: `Rebalanceamento ${t.subVal}${t.sufixo ? ' – ' + t.sufixo : ''}`,
                     valor: valorCalculado,
                     alvo: alvoVal,
                     data: getTodayBR(),

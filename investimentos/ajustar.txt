@@ -1,0 +1,75 @@
+SuperPoderes;SubPoderes;Local;CNPJ;Nome;Valor;Alvo;Data
+SEGURANÇA;Taxa Zero;XP;45278833000157;trend di fic rf simples rl;40000.00;;30/09/2026
+ESTABILIDADE;Baunilha;XP;30568495000110;augme 30 advisory;21375.00;22.50;07/04/2026
+ESTABILIDADE;Baunilha;BTG;35343590000130;spx seahawk access;21375.00;22.50;07/04/2026
+ESTABILIDADE;Baunilha;XP;23956069000199;jgp corporate;21375.00;22.50;07/04/2026
+DIVERSIFICAÇÃO;Infraestrutura;BTG;FII HGLG11 Mantido;35 unidades;5674.90;40.00;08/04/2025
+DIVERSIFICAÇÃO;Infraestrutura;BTG;FII TGAR11 Mantido;59 unidades;5315.31;40.00;08/04/2025
+DIVERSIFICAÇÃO;Infraestrutura;BTG;FII VGIP11 Mantido;63 unidades;5175.45;40.00;08/04/2025
+DIVERSIFICAÇÃO;Infraestrutura;BTG;FII KDIF11 Recomendado;de 40 para 85 unidades;10934.40;40.00;08/04/2026
+DIVERSIFICAÇÃO;Infraestrutura;BTG;FII IFRA11 Recomendado;109 unidades;10920.01;40.00;08/04/2026
+DIVERSIFICAÇÃO;Ex-Tesoureiros;XP;30566221000192;legacy capital advisor multmercado;38019.00;40.00;02/04/2026
+DIVERSIFICAÇÃO;Ex-Tesoureiros;XP;30566221000192;legacy capital advisor multmercado;37990.00;40.00;29/09/2026
+VALORIZAÇÃO;Viés Comprado;XP;34309551000153;dahlia total return advisory fic mult;12825.00;30.00;07/04/2026
+VALORIZAÇÃO;Viés Comprado;XP;37487500000100;encore lb advisory fic multmerc rl;12825.00;30.00;07/04/2026
+VALORIZAÇÃO;Qualidade;XP;34430477000129;brasil capital 30 advisory fic ações;29925.00;30.00;07/04/2026
+VALORIZAÇÃO;Perfil Global;XP;17036289000100;it now s&p trn frundo de indice spxi11;29895.43;30.00;07/04/2026
+ANTIFRAGILIDADE;Dólar;XP;31132386000119;trend dolar fi cambial;14250.00;7.50;07/04/2026
+ANTIFRAGILIDADE;Ouro;BTG;36727910000118;btg pactual reference ouro usd ficfim;7125.00;7.50;07/04/2026
+PREVIDÊNCIA;Tesouros;BTG;IPCA+;2 Tesouros;50631.45;;08/04/2025
+SATÉLITE;Cripto;XP;33736845000107;hashdex 100 nasdaq crypto index fi;1425.00;;10/04/2026
+SEGURANÇA;Taxa Zero;BTG;35816893000122;empiricus selic simples firf;25076.91;;18/11/2026
+DIVERSIFICAÇÃO;Viés Macro;Digital;;Rebalanceamento Viés Macro;25290.20;40.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Global;Digital;;Rebalanceamento Viés Global;25290.20;40.00;02/12/2026
+ESTABILIDADE;Pimentinha;Digital;;Rebalanceamento Pimentinha;17068.40;22.50;02/12/2026
+ESTABILIDADE;Baunilha;Digital;;Rebalanceamento Baunilha;12283.00;22.50;02/12/2026
+VALORIZAÇÃO;Viés Comprado;Digital;;Rebalanceamento Viés Comprado;11743.40;30.00;02/12/2026
+VALORIZAÇÃO;Fora do Radar;Digital;;Rebalanceamento Fora do Radar;11374.20;30.00;02/12/2026
+DIVERSIFICAÇÃO;Pimentinha;Digital;;Rebalanceamento Pimentinha;8094.00;40.00;02/12/2026
+VALORIZAÇÃO;Pimentinha;Digital;;Rebalanceamento Pimentinha;7582.80;30.00;02/12/2026
+ANTIFRAGILIDADE;Dólar;Digital;;Rebalanceamento Dólar;6517.80;7.50;02/12/2026
+VALORIZAÇÃO;Qualidade;Digital;;Rebalanceamento Qualidade;6106.00;30.00;02/12/2026
+DIVERSIFICAÇÃO;Agro;Digital;;Rebalanceamento Agro;5055.20;40.00;02/12/2026
+ANTIFRAGILIDADE;Ouro;Digital;;Rebalanceamento Ouro;3266.00;7.50;02/12/2026
+VALORIZAÇÃO;Perfil Global;Digital;;Rebalanceamento Perfil Global;2328.80;30.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Macro;Digital;;Rebalanceamento Viés Macro;26466.40;40.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Global;Digital;;Rebalanceamento Viés Global;26466.40;40.00;02/12/2026
+ESTABILIDADE;Pimentinha;Digital;;Rebalanceamento Pimentinha;17862.22;22.50;02/12/2026
+ESTABILIDADE;Baunilha;Digital;;Rebalanceamento Baunilha;12839.40;22.50;02/12/2026
+VALORIZAÇÃO;Viés Comprado;Digital;;Rebalanceamento Viés Comprado;12274.70;30.00;02/12/2026
+VALORIZAÇÃO;Fora do Radar;Digital;;Rebalanceamento Fora do Radar;11918.05;30.00;02/12/2026
+DIVERSIFICAÇÃO;Pimentinha;Digital;;Rebalanceamento Pimentinha;8470.44;40.00;02/12/2026
+VALORIZAÇÃO;Pimentinha;Digital;;Rebalanceamento Pimentinha;7935.46;30.00;02/12/2026
+ANTIFRAGILIDADE;Dólar;Digital;;Rebalanceamento Dólar;6820.93;7.50;02/12/2026
+VALORIZAÇÃO;Qualidade;Digital;;Rebalanceamento Qualidade;6389.98;30.00;02/12/2026
+DIVERSIFICAÇÃO;Agro;Digital;;Rebalanceamento Agro;5290.31;40.00;02/12/2026
+ANTIFRAGILIDADE;Ouro;Digital;;Rebalanceamento Ouro;3403.04;7.50;02/12/2026
+VALORIZAÇÃO;Perfil Global;Digital;;Rebalanceamento Perfil Global;2466.83;30.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Macro;Digital;;Rebalanceamento Viés Macro;2428.97;40.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Global;Digital;;Rebalanceamento Viés Global;2428.97;40.00;02/12/2026
+ESTABILIDADE;Pimentinha;Digital;;Rebalanceamento Pimentinha;1640.77;22.50;02/12/2026
+ESTABILIDADE;Baunilha;Digital;;Rebalanceamento Baunilha;1180.32;22.50;02/12/2026
+VALORIZAÇÃO;Viés Comprado;Digital;;Rebalanceamento Viés Comprado;1129.82;30.00;02/12/2026
+VALORIZAÇÃO;Fora do Radar;Digital;;Rebalanceamento Fora do Radar;1093.18;30.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Macro;Digital;;Rebalanceamento Viés Macro;14200.60;40.00;02/12/2026
+DIVERSIFICAÇÃO;Viés Global;Digital;;Rebalanceamento Viés Global;14200.60;40.00;02/12/2026
+ESTABILIDADE;Pimentinha;Digital;;Rebalanceamento Pimentinha;9598.80;22.50;02/12/2026
+
+
+
+ Estabilidade: Baunilha 66,20% / Pimentinha 33,80% (alvo 70/30)
+✅ Antifragilidade: Dólar 66,67% / Ouro 33,33% (alvo 5% e 2,5% da base)
+✅ Valorização: Viés Comprado 30,27% do pilar (reserva de 30%)
+✅ DIVERSIFICAÇÃO: 6 estilo(s) diferente(s) (mínimo 3)
+✅ VALORIZAÇÃO: 5 estilo(s) diferente(s) (mínimo 3)
+⚠️ Acima de 10% do patrimônio: legacy capital advisor multmercado 10,26%, Rebalanceamento Pimentinha 10,57%
+⚠️ Pimentinha acima de 3%: Rebalanceamento Pimentinha 10,57%
+⚠️ Infraestrutura: 5,13% do patrimônio (máx. 5%)
+✅ Agro: 1,40% do patrimônio (máx. 3% no início)
+✅ Satélite: 0,23% da SuperCarteira (máx. 3%)
+Prazos mínimos: Estabilidade 6 meses · Diversificação 3 anos · Valorização 5 anos · Previdência e Satélite 10 anos. Ferramenta educacional; não é recomendação personalizada. Consulte um profissional certificado (CFP/CNPI).
+
+por que apos os lancamentos que fiz automaticamente hoje 2 de dezembro
+a carteira foi se desequilibrando
+desconsidere o fato deu deixar a segurança com menos de 100 mil.
+mas entenda o porque de estar sobrecarregando o campo diversificação e desfalcando os outros.
